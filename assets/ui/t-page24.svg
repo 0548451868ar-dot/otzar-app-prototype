@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon / L">
+<g id="Frame">
+<path id="Vector" d="M13.52 4.6052V7.744C13.52 8.1696 13.52 8.3824 13.6028 8.54504C13.6757 8.68804 13.792 8.8043 13.935 8.87716C14.0976 8.96076 14.3104 8.96076 14.736 8.96076H17.8748M13.52 4.4H9.56801C8.29121 4.4 7.65281 4.4 7.16489 4.64852C6.7359 4.86711 6.38711 5.21589 6.16853 5.64488C5.92001 6.1328 5.92001 6.7712 5.92001 8.048V15.952C5.92001 17.2288 5.92001 17.8672 6.16853 18.3551C6.38711 18.7841 6.7359 19.1329 7.16489 19.3515C7.65281 19.6 8.29121 19.6 9.56801 19.6H14.432C15.7088 19.6 16.3472 19.6 16.8351 19.3515C17.2641 19.1329 17.6129 18.7841 17.8315 18.3551C18.08 17.8672 18.08 17.2288 18.08 15.952V8.96L13.52 4.4Z" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+<line id="Line 64" x1="8.5" y1="13.5" x2="15.5" y2="13.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<line id="Line 65" x1="8.5" y1="16.5" x2="15.5" y2="16.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</svg>

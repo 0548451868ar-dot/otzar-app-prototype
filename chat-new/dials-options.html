@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אפשרויות לדרגות · כמה לקרוא</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --amber: #C08329; --amber-soft: #DCC09F; --amber-wash: #F4E5CD; --ink: #212121; --ink-2: #626262; --line: #E5E5E5; --hover: #E9E9E9; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #F5F5F5; font-family: 'Noto Sans Hebrew', system-ui, sans-serif; color: var(--ink); padding: 28px 20px 60px; }
+h1 { font-size: 18px; margin: 0 0 4px; } p.sub { margin: 0 0 22px; color: var(--ink-2); font-size: 13px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 18px; max-width: 1240px; }
+.opt { background: #fff; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); padding: 14px 16px 6px; }
+.opt h2 { margin: 0 0 2px; font-size: 14px; } .opt small { color: var(--ink-2); font-size: 12px; }
+.opt .letter { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--amber); color: #fff; font-size: 12px; font-weight: 700; margin-inline-start: 8px; }
+.card { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 2px 12px; }
+.row { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 13px; }
+.row + .row { border-top: 1px solid var(--line); }
+.row > .lab { flex: 1; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.word { min-width: 46px; font-size: 12px; color: var(--ink-2); }
+
+/* A — rising bars */
+.A { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+.A i { width: 6px; border-radius: 2px; background: var(--line); transition: background .12s; } .A i:nth-child(1) { height: 7px } .A i:nth-child(2) { height: 13px } .A i:nth-child(3) { height: 20px }
+.A i.on { background: var(--amber); }
+/* B — word pills */
+.B { display: inline-flex; background: var(--hover); border-radius: 6px; padding: 2px; }
+.B button { padding: 4px 12px; border-radius: 5px; font-size: 12px; color: var(--ink-2); }
+.B button.on { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 1px rgba(0,0,0,.12); }
+/* C — segmented bar */
+.C { display: inline-flex; gap: 3px; }
+.C i { width: 22px; height: 8px; border-radius: 4px; background: var(--line); transition: background .12s; cursor: pointer; }
+.C i.on { background: var(--amber); }
+/* D — stepper with the word in the middle */
+.D { display: inline-flex; align-items: center; gap: 2px; background: #F3F3F3; border-radius: 8px; }
+.D button { width: 28px; height: 28px; border-radius: 8px; color: var(--ink-2); font-size: 16px; } .D button:hover:not(:disabled) { background: var(--hover); } .D button:disabled { opacity: .35; cursor: default; }
+.D output { min-width: 56px; text-align: center; font-weight: 600; font-size: 12.5px; color: var(--amber); }
+/* E — numbered chips */
+.E { display: inline-flex; gap: 6px; }
+.E button { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--amber-soft); font-size: 12px; font-weight: 600; color: var(--ink-2); transition: all .12s; }
+.E button.on { background: var(--amber); border-color: var(--amber); color: #fff; }
+/* F — stacked book spines */
+.F { display: inline-flex; align-items: flex-end; gap: 3px; height: 22px; }
+.F svg { width: 14px; height: 22px; fill: var(--line); transition: fill .12s; cursor: pointer; } .F svg.on { fill: var(--amber); }
+/* G — drops / diamonds */
+.G { display: inline-flex; gap: 4px; }
+.G svg { width: 18px; height: 18px; stroke: var(--amber-soft); fill: none; stroke-width: 1.5; stroke-linejoin: round; cursor: pointer; transition: all .12s; } .G svg.on { fill: var(--amber); stroke: var(--amber); }
+/* H — gauge arc */
+.H { display: inline-flex; align-items: center; gap: 8px; }
+.H svg { width: 44px; height: 26px; cursor: pointer; } .H path { fill: none; stroke-width: 4; stroke-linecap: round; stroke: var(--line); transition: stroke .12s; } .H path.on { stroke: var(--amber); }
+/* I — fill track with 3 notches */
+.I { position: relative; width: 86px; height: 22px; display: inline-flex; align-items: center; cursor: pointer; }
+.I .track { position: absolute; inset-inline: 0; height: 6px; border-radius: 3px; background: var(--line); }
+.I .fill { position: absolute; inset-inline-start: 0; height: 6px; border-radius: 3px; background: var(--amber); transition: width .15s; }
+.I .knob { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid var(--amber); transform: translateX(50%); transition: right .15s; }
+.I .n { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 1.5px solid var(--line); transform: translateX(50%); }
+</style>
+</head>
+<body>
+<h1>אפשרויות לדרגות בהגדרות "כמה לקרוא"</h1>
+<p class="sub">אפשר ללחוץ על כל אחת ולראות איך היא מתנהגת. כל אפשרות מוצגת בשתי שורות כמו בהגדרות.</p>
+<div class="grid" id="grid"></div>
+<script>
+const WORDS = ['מעט', 'בינוני', 'הרבה'];
+const ROWS = ['כמה ספרים לחפש בהם', 'כמה קטעים לקחת מכל ספר'];
+const book = '<svg viewBox="0 0 14 22"><rect x="1" y="2" width="12" height="18" rx="2"/></svg>';
+const gem = '<svg viewBox="0 0 20 20"><path d="M7 4H3.5L1 8l9 9 9-9-2.5-4H13M7 4l-2 4M7 4h6M13 4l2 4M10 17L5 8h10l-5 9Z"/></svg>';
+const arcs = ['M3 22 A19 19 0 0 1 11 7', 'M15 4.5 A19 19 0 0 1 29 4.5', 'M33 7 A19 19 0 0 1 41 22'];
+const OPTS = [
+  ['A', 'עמודות עולות', 'כמו עוצמת קליטה: קורא, מבין מיד, תופס מעט מקום', (v, set) => { const d = el('div', 'A'); [0,1,2].forEach(i => { const b = el('i'); b.onclick = () => set(i); d.append(b); }); d.sync = () => [...d.children].forEach((b, i) => b.classList.toggle('on', i <= v())); d.style.cursor = 'pointer'; return d; }],
+  ['B', 'כפתורי מילה', 'מעט / בינוני / הרבה — כמו בגודל התשובה, הכי ברור', (v, set) => { const d = el('div', 'B'); WORDS.forEach((w, i) => { const b = el('button'); b.textContent = w; b.onclick = () => set(i); d.append(b); }); d.sync = () => [...d.children].forEach((b, i) => b.classList.toggle('on', i === v())); return d; }],
+  ['C', 'פסים מתמלאים', 'שלושה פסים קטנים, כמו התקדמות', (v, set) => { const d = el('div', 'C'); [0,1,2].forEach(i => { const b = el('i'); b.onclick = () => set(i); d.append(b); }); d.sync = () => [...d.children].forEach((b, i) => b.classList.toggle('on', i <= v())); return d; }],
+  ['D', 'מונה עם מילה', 'חצים + ומינוס עם המילה באמצע, בלי לנחש', (v, set) => { const d = el('div', 'D'); const p = el('button'), o = el('output'), m = el('button'); p.textContent = '+'; m.textContent = '−'; p.onclick = () => set(v() + 1); m.onclick = () => set(v() - 1); d.append(p, o, m); d.sync = () => { o.textContent = WORDS[v()]; p.disabled = v() >= 2; m.disabled = v() <= 0; }; return d; }],
+  ['E', 'מספרים 1-2-3', 'עיגולים ממוספרים — ברור מה הבחירה בלי מילים', (v, set) => { const d = el('div', 'E'); [0,1,2].forEach(i => { const b = el('button'); b.textContent = i + 1; b.onclick = () => set(i); d.append(b); }); d.sync = () => [...d.children].forEach((b, i) => b.classList.toggle('on', i === v())); return d; }],
+  ['F', 'ספרים בערימה', 'ספר אחד, שניים או שלושה — קשור לנושא הספרים', (v, set) => { const d = el('div', 'F'); [0,1,2].forEach(i => { d.insertAdjacentHTML('beforeend', book); d.lastChild.onclick = () => set(i); }); d.sync = () => [...d.children].forEach((b, i) => b.classList.toggle('on', i <= v())); return d; }],
+  ['G', 'יהלומים', 'אחד עד שלושה יהלומים — מתחבר למטבע של האפליקציה', (v, set) => { const d = el('div', 'G'); [0,1,2].forEach(i => { d.insertAdjacentHTML('beforeend', gem); d.lastChild.onclick = () => set(i); }); d.sync = () => [...d.children].forEach((b, i) => b.classList.toggle('on', i <= v())); return d; }],
+  ['H', 'מד חצי עיגול', 'שלושה קשתות שנדלקות, כמו מד עוצמה', (v, set) => { const d = el('div', 'H'); d.innerHTML = '<svg viewBox="0 0 44 26">' + arcs.map(a => '<path d="' + a + '"/>').join('') + '</svg>'; const ps = [...d.querySelectorAll('path')]; ps.forEach((p, i) => p.onclick = () => set(i)); d.sync = () => ps.forEach((p, i) => p.classList.toggle('on', i <= v())); return d; }],
+  ['I', 'סליידר עם 3 עצירות', 'מסלול עם כפתור שנתקע בשלוש נקודות', (v, set) => { const d = el('div', 'I'); d.innerHTML = '<div class="track"></div><div class="fill"></div><i class="n" style="right:0"></i><i class="n" style="right:50%"></i><i class="n" style="right:100%"></i><div class="knob"></div>'; d.onclick = e => { const r = d.getBoundingClientRect(); const x = 1 - (e.clientX - r.left) / r.width; set(Math.max(0, Math.min(2, Math.round(x * 2)))); }; d.sync = () => { const p = v() * 50; d.querySelector('.fill').style.width = p + '%'; d.querySelector('.knob').style.right = p + '%'; }; return d; }],
+];
+function el(t, c) { const e = document.createElement(t); if (c) e.className = c; return e; }
+const grid = document.getElementById('grid');
+for (const [letter, name, desc, make] of OPTS) {
+  const o = el('div', 'opt'); o.innerHTML = '<h2><span class="letter">' + letter + '</span>' + name + '</h2><small>' + desc + '</small>';
+  const card = el('div', 'card');
+  ROWS.forEach((label, r) => {
+    let val = 1; const row = el('div', 'row'); const lab = el('span', 'lab'); lab.textContent = label;
+    const word = el('span', 'word');
+    const ctl = make(() => val, n => { val = Math.max(0, Math.min(2, n)); ctl.sync(); word.textContent = letter === 'B' || letter === 'D' ? '' : WORDS[val]; });
+    ctl.sync(); word.textContent = letter === 'B' || letter === 'D' ? '' : WORDS[val];
+    row.append(lab, ctl, word); card.append(row);
+  });
+  o.append(card); grid.append(o);
+}
+</script>
+</body>
+</html>

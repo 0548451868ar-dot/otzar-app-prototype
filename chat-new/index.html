@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>תשובת AI · אוצר החכמה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;600;700&family=Noto+Sans+Hebrew:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>/* inside the app panel: fill the panel exactly; no demo language switcher, no close button */ html.embed,html.embed body{margin:0;width:100%;height:100%;overflow:hidden} html.embed .stage{width:100%!important;height:100%!important;min-width:0!important;margin:0!important} html.embed .chat-panel{inset:0!important;width:100%!important;height:100%!important;max-width:none!important;min-width:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important} html.embed .chat-close,html.embed .chat-size-toggle,html.embed .prog-lang{display:none!important}
+  .icon-btn.chat-float{color:inherit} html.floating .chat-float{display:none!important}
+  /* floating window in the app: the chat's own floating look, filling the app's window frame */
+  html.float,html.float body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+  html.float .stage{background:none!important;zoom:1!important;width:100%!important;height:100%!important;margin:0!important;position:relative}
+  html.float .chat-panel{inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;min-width:0!important;transform:none!important;box-shadow:none!important}
+  html.float:not(.floating) .chat-size-toggle,html.float:not(.floating) .chat-close{display:none!important}
+  html.float:not(.floating) .chat-panel,html.float:not(.floating) .chat-panel::after{border-radius:0!important}
+  html.float:not(.floating) .chat-header__title,html.float:not(.floating) .chat-header__title *{white-space:nowrap}
+  html.float:not(.floating) .chat-header__title{font-size:14px;min-width:0;overflow:hidden}
+  /* docked in the side panel: no frame at all */
+  html.float:not(.floating) .chat-panel{border:0!important;outline:0!important}
+  html.float:not(.floating) .chat-panel::after{display:none!important;content:none!important}
+  /* the moving circles must run smoothly behind header, body and prompt: no tinted layers that draw a line where they start */
+  html.float .chat-panel > .chat-header,html.float .chat-panel .panel-scroll,html.float .chat-panel .panel-body,html.float .chat-panel .question-box{background:transparent!important;border-top:0!important;border-bottom:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  /* the circles never show colour at the edges: the layer fades out toward every side, so no cut line can appear */
+  html.float .chat-panel.chat-panel::before{-webkit-mask:linear-gradient(to bottom,transparent 0,transparent 24px,#000 130px,#000 calc(100% - 64px),transparent) ,linear-gradient(to right,transparent 0,#000 56px,#000 calc(100% - 56px),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(to bottom,transparent 0,transparent 24px,#000 130px,#000 calc(100% - 64px),transparent),linear-gradient(to right,transparent 0,#000 56px,#000 calc(100% - 56px),transparent);mask-composite:intersect}
+  html.floating .chat-header__actions > .chat-size-toggle{display:inline-flex!important;align-items:center;justify-content:center;width:24px;height:24px}
+  html.float .prog-lang,html.float .chat-fab,html.float .chat-mini{display:none!important}</style>
+</head>
+<body>
+  <!-- Layout from Figma pogram-vr-25 node 37:1324: the chat floats over the OLD program
+       (old-app.png, 1914×909), 408×722 at left 15 / top 161. Sizes are in design px;
+       answer.js zooms the stage to the window. -->
+  <div class="stage">
+    <main class="chat-panel" aria-live="polite">
+      <header class="chat-header">
+        <div class="chat-header__cap">
+          <h1 class="chat-header__title">
+            <button class="chat-header__back" type="button" aria-label="חזרה לשיחה חדשה" data-tip="שיחה חדשה"><svg class="ico ico--24 chat-header__chevron" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-7-7m7 7-7 7"/></svg></button>
+            <span class="chat-header__titles"><button class="chat-home" type="button" aria-label="חזרה לעמוד הבית של הצ'אט" data-tip="לעמוד הבית"><svg class="ico ico--24 chat-home__arrow" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-7-7m7 7-7 7"/></svg><img src="tab-book.svg" alt="" width="20" height="15"><span>שיחה עם הספרים</span></button><span class="chat-header__line"><span class="chat-header__title-text"></span><span class="chat-header__sub" hidden></span></span></span>
+          </h1>
+          <div class="chat-header__actions">
+            <!-- in a chat: new chat (orange plus), then a divider, then the other actions (Figma 254:147) -->
+            <button class="chat-new-btn" type="button"><svg class="ico ico--16" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5V17.5M6.5 12H17.5"/></svg><span>שיחה חדשה</span></button>
+            <span class="chat-header__divider" aria-hidden="true"></span>
+            <button class="icon-btn chat-history-btn" type="button" aria-label="היסטוריית שיחות" data-tip="היסטוריית שיחות"></button>
+            <button class="icon-btn chat-more" type="button" aria-label="עוד פעולות" aria-haspopup="menu" aria-expanded="false" data-tip="עוד"><svg class="ico ico--24 ico-more" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm7 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg></button>
+            <button class="icon-btn chat-size-toggle" type="button"></button>
+            <button class="icon-btn chat-close" type="button" aria-label="סגירת הצ'אט" data-tip="סגירה"><svg class="ico ico--24" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+        </div>
+      </header>
+
+      <div class="panel-scroll">
+      <div class="scroll-thumb" aria-hidden="true"></div>
+      <div class="panel-body">
+        <!-- first screen (no question yet): Figma 116:1650 -->
+        <section class="empty-state" aria-label="שיחה חדשה">
+          <h2 class="empty-state__title">מה עונים 168,000 ספרים?</h2>
+          <p class="empty-state__sub"><strong>לכל תשובה יש מקור.</strong> שאלו בשפה חופשית וקבלו תשובות מתוך ספרי האוצר, עם הפניות ישירות למקורות.</p>
+          <button class="empty-state__example" type="button">צריכים רעיון? הציגו דוגמה</button>
+          <!-- the last questions asked (from the history); hidden when there are none -->
+          <section class="empty-recent" aria-label="לאחרונה" hidden>
+            <h3 class="empty-recent__title">לאחרונה</h3>
+            <ul class="empty-recent__list"></ul>
+          </section>
+        </section>
+
+        <!-- question · bubble + avatar outside it -->
+        <div class="question">
+          <span class="question__avatar" aria-hidden="true"><svg class="ico ico--24" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21c0-1.396 0-2.093-.172-2.661a4 4 0 0 0-2.667-2.667c-.568-.172-1.265-.172-2.661-.172h-5c-1.396 0-2.093 0-2.661.172a4 4 0 0 0-2.667 2.667C4 18.907 4 19.604 4 21M16.5 7.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z"/></svg></span>
+          <p class="question__bubble ui-body-m"></p>
+          <button class="icon-btn question__copy" type="button" data-tip="העתקת השאלה" aria-label="העתקת השאלה"><svg class="ico ico--24" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-.932 0-1.398 0-1.765-.152a2 2 0 0 1-1.083-1.083C2 13.398 2 12.932 2 12V5.2c0-1.12 0-1.68.218-2.108a2 2 0 0 1 .874-.874C3.52 2 4.08 2 5.2 2H12c.932 0 1.398 0 1.765.152a2 2 0 0 1 1.083 1.083C15 3.602 15 4.068 15 5m-2.8 17h6.6c1.12 0 1.68 0 2.108-.218a2 2 0 0 0 .874-.874C22 20.48 22 19.92 22 18.8v-6.6c0-1.12 0-1.68-.218-2.108a2 2 0 0 0-.874-.874C20.48 9 19.92 9 18.8 9h-6.6c-1.12 0-1.68 0-2.108.218a2 2 0 0 0-.874.874C9 10.52 9 11.08 9 12.2v6.6c0 1.12 0 1.68.218 2.108a2 2 0 0 0 .874.874C10.52 22 11.08 22 12.2 22Z"/></svg></button>
+        </div>
+
+        <!-- while the answer is being made: what it is doing now, then the answer replaces it -->
+        <section class="thinking" role="status" aria-live="polite" aria-label="התשובה בהכנה">
+          <div class="thinking__head">
+            <span class="thinking__pulse" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="thinking__status ui-title-m"></span>
+            <span class="thinking__time ui-caption"></span>
+          </div>
+          <ol class="thinking__steps"></ol>
+          <ol class="thinking__log" aria-label="מה הצ'אט עושה"></ol>
+          <div class="thinking__proc"></div>
+          <button class="thinking__stop" type="button">עצירה</button>
+        </section>
+
+        <section class="answer-sources" aria-label="הספרים שמהם נבנתה התשובה">
+          <p class="sources-summary ui-body-s"></p>
+        <ul class="book-list"></ul>
+        <div class="sources-head"><button class="sources-show" type="button">פתח ברשימת הספרים</button></div>
+        </section>
+        <h3 class="answer-summary-label">סיכום התשובה</h3>
+        <!-- answer block: in edit mode it gets the white inside + orange frame, with save/cancel inside it -->
+        <div class="answer-block">
+          <article class="answer"></article>
+          <div class="edit-bar" role="toolbar" aria-label="עריכת התשובה">
+            <button class="edit-bar__cancel" type="button" data-tip="Esc">ביטול</button>
+            <button class="edit-bar__save" type="button" data-tip="Ctrl+Enter" disabled>שמירה</button>
+          </div>
+        </div>
+
+        <!-- how the answer was made: above the line of the tools, aligned left -->
+        <p class="answer-meta ui-caption"></p>
+
+        <!-- answer actions -->
+        <div class="answer-actions" role="toolbar" aria-label="פעולות על התשובה">
+          <button class="card-btn card-btn--plain" type="button" data-action="copy" data-tip="העתקה" aria-label="העתקה"><svg class="ico ico--24" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-.932 0-1.398 0-1.765-.152a2 2 0 0 1-1.083-1.083C2 13.398 2 12.932 2 12V5.2c0-1.12 0-1.68.218-2.108a2 2 0 0 1 .874-.874C3.52 2 4.08 2 5.2 2H12c.932 0 1.398 0 1.765.152a2 2 0 0 1 1.083 1.083C15 3.602 15 4.068 15 5m-2.8 17h6.6c1.12 0 1.68 0 2.108-.218a2 2 0 0 0 .874-.874C22 20.48 22 19.92 22 18.8v-6.6c0-1.12 0-1.68-.218-2.108a2 2 0 0 0-.874-.874C20.48 9 19.92 9 18.8 9h-6.6c-1.12 0-1.68 0-2.108.218a2 2 0 0 0-.874.874C9 10.52 9 11.08 9 12.2v6.6c0 1.12 0 1.68.218 2.108a2 2 0 0 0 .874.874C10.52 22 11.08 22 12.2 22Z"/></svg></button>
+          <button class="card-btn card-btn--plain" type="button" data-action="share" data-tip="שיתוף" aria-label="שיתוף"><svg class="ico ico--24" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m8.59 13.51 6.83 3.98m-.01-10.98-6.82 3.98M21 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM9 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg></button>
+          <button class="card-btn card-btn--plain" type="button" data-action="print" data-tip="הדפסה" aria-label="הדפסה"><svg class="ico ico--24" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 7V5.2c0-1.12 0-1.68-.218-2.108a2 2 0 0 0-.874-.874C16.48 2 15.92 2 14.8 2H9.2c-1.12 0-1.68 0-2.108.218a2 2 0 0 0-.874.874C6 3.52 6 4.08 6 5.2V7m0 11c-.93 0-1.395 0-1.776-.102a3 3 0 0 1-2.122-2.121C2 15.395 2 14.93 2 14v-2.2c0-1.68 0-2.52.327-3.162a3 3 0 0 1 1.311-1.311C4.28 7 5.12 7 6.8 7h10.4c1.68 0 2.52 0 3.162.327a3 3 0 0 1 1.311 1.311C22 9.28 22 10.12 22 11.8V14c0 .93 0 1.395-.102 1.777a3 3 0 0 1-2.122 2.12C19.395 18 18.93 18 18 18m-3-7.5h3M9.2 22h5.6c1.12 0 1.68 0 2.108-.218a2 2 0 0 0 .874-.874C18 20.48 18 19.92 18 18.8v-1.6c0-1.12 0-1.68-.218-2.108a2 2 0 0 0-.874-.874C16.48 14 15.92 14 14.8 14H9.2c-1.12 0-1.68 0-2.108.218a2 2 0 0 0-.874.874C6 15.52 6 16.08 6 17.2v1.6c0 1.12 0 1.68.218 2.108a2 2 0 0 0 .874.874C7.52 22 8.08 22 9.2 22Z"/></svg></button>
+          <button class="card-btn card-btn--plain" type="button" data-action="pdf" data-tip="ייצוא ל-PDF" aria-label="ייצוא ל-PDF"><svg class="ico ico--24" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2.27V6.4c0 .56 0 .84.109 1.054a1 1 0 0 0 .437.437c.214.11.494.11 1.054.11h4.13M14 2H8.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C4 4.28 4 5.12 4 6.8v10.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C6.28 22 7.12 22 8.8 22h6.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C20 19.72 20 18.88 20 17.2V8l-6-6Z"/><text x="12" y="17.2" text-anchor="middle" style="font:700 7.5px var(--font-ui,sans-serif)">PDF</text></svg></button>
+          <button class="card-btn card-btn--plain" type="button" data-action="word" data-tip="ייצוא ל-Word" aria-label="ייצוא ל-Word"><svg class="ico ico--24" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2.27V6.4c0 .56 0 .84.109 1.054a1 1 0 0 0 .437.437c.214.11.494.11 1.054.11h4.13M14 2H8.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C4 4.28 4 5.12 4 6.8v10.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C6.28 22 7.12 22 8.8 22h6.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C20 19.72 20 18.88 20 17.2V8l-6-6Z"/><text x="12" y="18" text-anchor="middle" style="font:700 10.5px var(--font-ui,sans-serif)">W</text></svg></button>
+          <span class="answer-actions__sep" aria-hidden="true"></span>
+          <button class="card-btn card-btn--plain" type="button" data-action="edit" data-tip="עריכה" aria-label="עריכה" aria-pressed="false"><svg class="ico ico--24" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.876 18.116c.046-.414.069-.62.131-.814a2 2 0 0 1 .234-.485c.111-.17.259-.317.553-.61L17 3a2.828 2.828 0 1 1 4 4L7.794 20.206c-.294.294-.442.442-.611.553a2 2 0 0 1-.485.233c-.193.063-.4.086-.814.132L2.5 21.5l.376-3.384Z"/></svg></button>
+          <button class="answer-more" type="button" data-tip="המשך: תשובה מורחבת על אותו נושא" aria-label="העמק והרחב עוד"><svg class="ico ico--16" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2ZM12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg><span>העמק והרחב עוד</span></button>
+          <button class="answer-again" type="button" data-tip="נסה שוב: התשובה תוחלף בחדשה" aria-label="נסה שוב"><svg class="ico ico--16" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10s2.005-2.732 3.634-4.362A9 9 0 1 1 12 21a9.004 9.004 0 0 1-8.648-6.5M2 10V4m0 6h6"/></svg><span>נסה שוב</span></button>
+        </div>
+      </div>
+      </div>
+
+      <form class="question-box" aria-label="שאלת המשך">
+        <!-- the card: the diamonds notice (low balance / not enough / confirm an expensive question) is attached to the top of the field -->
+        <div class="question-box__row">
+        <div class="question-box__card">
+        <div class="chat-notice" role="status" hidden></div>
+        <div class="question-box__field">
+          <button class="icon-btn question-box__settings" type="button" data-tip="הגדרות מתקדמות" aria-label="הגדרות מתקדמות"><svg class="ico ico--24" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.79 8.42 L11.79 8.42 M15.79 8.42 L20.79 8.42 M2.79 15.42 L7.79 15.42 M11.79 15.42 L20.79 15.42 M15.79 5.42 L15.79 11.42 M7.79 12.42 L7.79 18.42"/></svg></button>
+          <textarea class="question-box__input" rows="1" placeholder="שאלו שאלת המשך…" aria-label="שאלת המשך"></textarea>
+          <button class="credits-left" type="button" aria-haspopup="menu"><span class="credits-left__n">0</span> <span class="credits-left__w">קרדיטים</span></button>
+          <button class="level-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="עומק התשובה"></button>
+          <button class="question-box__send" type="submit" aria-label="שליחה" disabled><svg class="ico ico--24" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="send-head" d="M9 6 3 12l6 6"/><path class="send-shaft" d="M3 12H22"/></svg></button>
+        </div>
+        </div>
+        <button class="question-box__new" type="button" aria-label="שיחה חדשה" data-tip="שיחה חדשה"><svg class="ico ico--24" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg></button>
+        </div>
+        <div class="scope-tabs" role="radiogroup" aria-label="היקף החיפוש"></div>
+        <div class="level-menu" role="menu" aria-label="עומק התשובה" hidden></div>
+        <p class="ai-footnote" role="note">
+          <svg class="ico ico--24" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.615 3.892 2.39 18.098c-.456.788-.684 1.182-.65 1.506a1 1 0 0 0 .406.705c.263.191.718.191 1.629.191h16.45c.91 0 1.365 0 1.628-.191a1 1 0 0 0 .407-.705c.034-.324-.195-.718-.65-1.506L13.383 3.892c-.454-.785-.681-1.178-.978-1.31a1 1 0 0 0-.813 0c-.296.132-.523.525-.978 1.31Z"/></svg>
+          <span class="ai-footnote__text">
+            <strong class="ai-footnote__lead">התשובה מנוסחת אוטומטית על סמך המקורות באוצר החכמה בלבד.</strong>
+            <span class="ai-footnote__body">היא אינה תחליף לעיון במקורות. יש לאמת את הדברים, ובפרט בהלכה למעשה.</span>
+          </span>
+        </p>
+      </form>
+
+      <!-- conversation history: replaces the chat panel while open (same overlay as the settings) -->
+      <section class="history-view" hidden aria-label="היסטוריית שיחות">
+        <header class="chat-header settings-header">
+          <div class="chat-header__cap">
+            <h2 class="chat-header__title">
+              <button class="history-back chat-home" type="button" aria-label="חזרה לשיחה עם הספרים" data-tip="חזרה"><svg class="ico ico--24 chat-home__arrow" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-7-7m7 7-7 7"/></svg><img src="tab-book.svg" alt="" width="20" height="15"><span>שיחה עם הספרים</span></button>
+              <span class="history-crumb" aria-hidden="true">/</span><span class="history-crumb__here">היסטוריה</span>
+            </h2>
+            <div class="chat-header__actions">
+              <button class="icon-btn history-find" type="button" aria-label="חיפוש בשיחות" data-tip="חיפוש" aria-expanded="false"><svg class="ico ico--24" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-3.5-3.5m2.5-6a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"/></svg></button>
+              <button class="history-new" type="button"><svg class="ico ico--16" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5V17.5M6.5 12H17.5"/></svg><span>שיחה חדשה</span></button>
+              <span class="chat-header__divider" aria-hidden="true"></span>
+              <button class="icon-btn chat-close" type="button" aria-label="סגירת הצ'אט" data-tip="סגירה"><svg class="ico ico--24" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            </div>
+          </div>
+        </header>
+        <label class="history-search">
+          <svg class="ico ico--24" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-3.5-3.5m2.5-6a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z"/></svg>
+          <input class="history-search__input" type="search" placeholder="חיפוש בשיחות…" aria-label="חיפוש בשיחות" autocomplete="off">
+        </label>
+        <div class="history-scroll"><div class="history-list" role="list"></div></div>
+      </section>
+
+
+      <!-- advanced settings: replaces the whole chat panel while open -->
+      <section class="settings-view" hidden aria-label="הגדרות מתקדמות">
+        <header class="chat-header settings-header">
+          <div class="chat-header__cap">
+            <h2 class="chat-header__title">
+              <button class="settings-back" type="button" aria-label="חזרה לשיחה" data-tip="חזרה לשיחה"><svg class="ico ico--24 chat-header__chevron" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-7-7m7 7-7 7"/></svg></button>
+              <span class="chat-header__title-text">הגדרות מתקדמות</span>
+            </h2>
+            <div class="chat-header__actions"><button class="icon-btn chat-close" type="button" aria-label="סגירת הצ'אט" data-tip="סגירה"><svg class="ico ico--24" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+          </div>
+        </header>
+        <div class="settings-scroll"><div class="scroll-thumb" aria-hidden="true"></div><div class="settings-body"></div></div>
+        <footer class="settings-footer"></footer>
+      </section>
+
+      <!-- hover preview of a cited book -->
+      <div class="cite-preview" role="tooltip" hidden></div>
+    </main>
+    <!-- the chat in the program's side rail: a tab on the right edge, round on the side facing the page (Figma pogram-vr-25 422:18171) -->
+    <button class="chat-tab" type="button" aria-label="פתיחת הצ'אט: שיחה עם הספרים">
+      <img class="chat-tab__curve chat-tab__curve--top" src="tab-curve.svg" width="8" height="8" alt="">
+      <span class="chat-tab__body">
+        <span class="chat-tab__icon"><img class="chat-tab__book" src="tab-book.svg" width="54" height="41" alt=""></span>
+        <span class="chat-tab__label"><span class="chat-tab__l1">שיחה עם</span><span class="chat-tab__l2">הספרים</span></span>
+        <span class="chat-entry-more chat-tab__more" role="button" tabindex="0" aria-label="הקטנה לצד המסך" data-entry-tip="הקטנה לצד המסך"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></span>
+      </span>
+      <img class="chat-tab__curve" src="tab-curve.svg" width="8" height="8" alt="">
+    </button>
+
+    <!-- the minimized chat: a small tab on the left edge of the book list; a click opens the window again -->
+    <div class="chat-mini-dock">
+    <button class="chat-mini" type="button" hidden aria-label="פתיחת הצ'אט (ממוזער)" data-tip="שיחה עם הספרים"><span class="chat-mini__body"><span class="chat-mini__icon"><img src="tab-book.svg" width="34" height="26" alt=""></span><span class="chat-entry-more chat-mini__more" role="button" tabindex="0" aria-label="החזרת הכפתור לפינה" data-entry-tip="החזרת הכפתור לפינה"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></span></span></button>
+    <button class="chat-mini-restore" type="button">החזרת הכפתור</button>
+    </div>
+
+    <!-- stand-in for "the book opens in the reader" -->
+    <div class="toast ui-body-m" role="status" hidden></div>
+  </div>
+
+  <script type="module" src="answer.js"></script>
+</body>
+</html>

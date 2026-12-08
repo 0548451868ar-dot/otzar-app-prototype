@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>צבעי הצ'אט</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { margin: 0; padding: 32px 24px 120px; background: #fff; color: #221503; font: 400 14px/20px var(--font-ui), sans-serif; }
+  h1 { margin: 0 0 4px; font: 700 26px/34px var(--font-ui); }
+  .intro { margin: 0 0 24px; color: #554836; max-width: 720px; }
+  .fam { margin: 28px 0; padding-top: 20px; border-top: 1px solid #E8DFD2; }
+  .fam h2 { margin: 0; font: 700 18px/24px var(--font-ui); }
+  .fam h2 span { font: 400 12px/16px var(--font-ui); color: #8A7660; margin-inline-start: 8px; }
+  .fam__desc { margin: 4px 0 14px; color: #554836; font-size: 13px; }
+  .fam__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .sw { border: 1px solid #E8DFD2; border-radius: 12px; padding: 10px; background: #fff; }
+  .sw.is-keep { outline: 2px solid #9E6604; outline-offset: -1px; }
+  .sw__chip { height: 64px; border-radius: 8px; display: flex; align-items: flex-end; justify-content: flex-start; padding: 6px 8px; font: 600 12px/16px ui-monospace, monospace; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); direction: ltr; }
+  .sw__keep { display: flex; gap: 6px; align-items: center; margin: 8px 0 4px; font-weight: 600; cursor: pointer; }
+  .sw__count { margin: 0; color: #554836; font-size: 12px; }
+  .sw__where { margin: 6px 0 0; padding: 0; list-style: none; font: 400 11px/15px ui-monospace, monospace; color: #8A7660; text-align: left; }
+  .sw__where li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar { position: fixed; inset: auto 0 0 0; padding: 12px 24px; background: rgba(255,255,255,.95); border-top: 1px solid #E8DFD2; display: flex; gap: 12px; align-items: center; }
+  .bar textarea { flex: 1; height: 54px; font: 400 12px/16px ui-monospace, monospace; direction: ltr; border: 1px solid #E8DFD2; border-radius: 8px; padding: 6px; }
+  .bar button { padding: 10px 18px; border: 0; border-radius: 10px; background: #5C3B1B; color: #FFF3E5; font: 600 14px/18px var(--font-ui); cursor: pointer; }
+</style></head><body>
+<h1>צבעי הצ'אט</h1>
+<p class="intro">כל הצבעים המלאים שבשימוש ב-<code>styles.css</code> וב-<code>tokens.css</code>, מקובצים לפי משפחה. בכל משפחה בחרי את הצבע שנשאר ("זה נשאר"). השאר יוחלפו בו. למטה נוצר סיכום שאפשר להעתיק ולשלוח לי. (צבעים שקופים, rgba, וגרדיינטים של אפקטים לא מופיעים כאן.)</p>
+
+  <section class="fam" data-fam="beige">
+    <h2>בז' / מילוי בהיר <span>8 גוונים</span></h2>
+    <p class="fam__desc">רקעים של כפתורים, ריחוף, בועת השאלה, תגיות</p>
+    <div class="fam__grid"><article class="sw" data-hex="#E8DFD2">
+    <div class="sw__chip" style="background:#E8DFD2;color:#221503">#E8DFD2</div>
+    <label class="sw__keep"><input type="radio" name="beige" value="#E8DFD2" checked> זה נשאר</label>
+    <p class="sw__count">14 שימושים · רקע ×4 · scrollbar-color ×1 · מסגרת ×9</p>
+    <ul class="sw__where"><li dir="ltr">.bars__bar::before</li><li dir="ltr">.book-item__countopen:hover</li><li dir="ltr">.history-scroll</li><li dir="ltr">.scale__rail</li><li dir="ltr">.chat-panel .question-box__field:not(:focus-within)</li></ul>
+  </article><article class="sw" data-hex="#F2E8DB">
+    <div class="sw__chip" style="background:#F2E8DB;color:#221503">#F2E8DB</div>
+    <label class="sw__keep"><input type="radio" name="beige" value="#F2E8DB"> זה נשאר</label>
+    <p class="sw__count">8 שימושים · רקע ×6 · קו אייקון ×1 · טוקן ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__send:not(:disabled)</li><li dir="ltr">.chat-panel .question-box__send:not(:disabled) svg.ico, .chat-panel .question-box__send:no…</li><li dir="ltr">.chat-panel .empty-state__example, .chat-panel .level-btn:hover, .chat-panel .level-btn[ar…</li><li dir="ltr">.chat-panel .level-btn:hover, .chat-panel .level-btn[aria-expanded="true"]</li><li dir="ltr">.chat-panel .recent-item:active</li></ul>
+  </article><article class="sw" data-hex="#F8F3EA">
+    <div class="sw__chip" style="background:#F8F3EA;color:#221503">#F8F3EA</div>
+    <label class="sw__keep"><input type="radio" name="beige" value="#F8F3EA"> זה נשאר</label>
+    <p class="sw__count">5 שימושים · רקע ×5</p>
+    <ul class="sw__where"><li dir="ltr">.history-item--undo</li><li dir="ltr">html:not(.embed) .chat-panel</li><li dir="ltr">.chat-panel .recent-item:hover</li><li dir="ltr">.chat-panel .question-box__new:hover</li><li dir="ltr">.chat-panel .question__bubble</li></ul>
+  </article><article class="sw" data-hex="#F4E5CD">
+    <div class="sw__chip" style="background:#F4E5CD;color:#221503">#F4E5CD</div>
+    <label class="sw__keep"><input type="radio" name="beige" value="#F4E5CD"> זה נשאר</label>
+    <p class="sw__count">4 שימושים · טוקן ×1 · רקע ×3</p>
+    <ul class="sw__where"><li dir="ltr">:root</li><li dir="ltr">html:not(.embed) .chat-panel > .chat-header::before, html:not(.embed) .chat-panel > .chat-…</li><li dir="ltr">.chat-panel .question-box__send:not(:disabled):hover</li><li dir="ltr">.chat-panel .question-box__send:not(:disabled)</li></ul>
+  </article><article class="sw" data-hex="#F8F4EE">
+    <div class="sw__chip" style="background:#F8F4EE;color:#221503">#F8F4EE</div>
+    <label class="sw__keep"><input type="radio" name="beige" value="#F8F4EE"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · טוקן ×1</p>
+    <ul class="sw__where"><li dir="ltr">:root</li></ul>
+  </article><article class="sw" data-hex="#EFE7DB">
+    <div class="sw__chip" style="background:#EFE7DB;color:#221503">#EFE7DB</div>
+    <label class="sw__keep"><input type="radio" name="beige" value="#EFE7DB"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · טוקן ×1</p>
+    <ul class="sw__where"><li dir="ltr">:root</li></ul>
+  </article><article class="sw" data-hex="#EAE2D6">
+    <div class="sw__chip" style="background:#EAE2D6;color:#221503">#EAE2D6</div>
+    <label class="sw__keep"><input type="radio" name="beige" value="#EAE2D6"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · טוקן ×1</p>
+    <ul class="sw__where"><li dir="ltr">:root</li></ul>
+  </article><article class="sw" data-hex="#EDDFCF">
+    <div class="sw__chip" style="background:#EDDFCF;color:#221503">#EDDFCF</div>
+    <label class="sw__keep"><input type="radio" name="beige" value="#EDDFCF"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · טוקן ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel</li></ul>
+  </article></div>
+  </section>
+  <section class="fam" data-fam="line">
+    <h2>קווים ומסגרות חמים <span>6 גוונים</span></h2>
+    <p class="fam__desc">מסגרות דקות, קווי הפרדה, לשוניות</p>
+    <div class="fam__grid"><article class="sw" data-hex="#E8CC9B">
+    <div class="sw__chip" style="background:#E8CC9B;color:#221503">#E8CC9B</div>
+    <label class="sw__keep"><input type="radio" name="line" value="#E8CC9B" checked> זה נשאר</label>
+    <p class="sw__count">4 שימושים · טוקן ×1 · רקע ×2 · מסגרת ×1</p>
+    <ul class="sw__where"><li dir="ltr">:root</li><li dir="ltr">.bars__bar:hover</li><li dir="ltr">.bars__bar:hover::before</li><li dir="ltr">.chat-panel .question-box__send:not(:disabled)</li></ul>
+  </article><article class="sw" data-hex="#D5C9B6">
+    <div class="sw__chip" style="background:#D5C9B6;color:#221503">#D5C9B6</div>
+    <label class="sw__keep"><input type="radio" name="line" value="#D5C9B6"> זה נשאר</label>
+    <p class="sw__count">2 שימושים · רקע ×2</p>
+    <ul class="sw__where"><li dir="ltr">.scale__dot::before</li></ul>
+  </article><article class="sw" data-hex="#DDD2C1">
+    <div class="sw__chip" style="background:#DDD2C1;color:#221503">#DDD2C1</div>
+    <label class="sw__keep"><input type="radio" name="line" value="#DDD2C1"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · טוקן ×1</p>
+    <ul class="sw__where"><li dir="ltr">:root</li></ul>
+  </article><article class="sw" data-hex="#DCC09F">
+    <div class="sw__chip" style="background:#DCC09F;color:#221503">#DCC09F</div>
+    <label class="sw__keep"><input type="radio" name="line" value="#DCC09F"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · מסגרת ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .scope-tab.is-active, .chat-panel .scope-tab.is-active:hover</li></ul>
+  </article><article class="sw" data-hex="#FBDCB4">
+    <div class="sw__chip" style="background:#FBDCB4;color:#221503">#FBDCB4</div>
+    <label class="sw__keep"><input type="radio" name="line" value="#FBDCB4"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · רקע ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__send:not(:disabled):hover</li></ul>
+  </article><article class="sw" data-hex="#E6D3B5">
+    <div class="sw__chip" style="background:#E6D3B5;color:#221503">#E6D3B5</div>
+    <label class="sw__keep"><input type="radio" name="line" value="#E6D3B5"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · רקע ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel:has(.panel-body:not(.is-empty):not(.is-thinking)) .question-box__field:not(:fo…</li></ul>
+  </article></div>
+  </section>
+  <section class="fam" data-fam="gold">
+    <h2>זהב <span>9 גוונים</span></h2>
+    <p class="fam__desc">מסגרות זהב, אייקונים, טקסט מודגש, כפתורים</p>
+    <div class="fam__grid"><article class="sw" data-hex="#9E6604">
+    <div class="sw__chip" style="background:#9E6604;color:#fff">#9E6604</div>
+    <label class="sw__keep"><input type="radio" name="gold" value="#9E6604" checked> זה נשאר</label>
+    <p class="sw__count">32 שימושים · טוקן ×5 · מסגרת ×3 · אפקט ×19 · קו אייקון ×4 · רקע ×1</p>
+    <ul class="sw__where"><li dir="ltr">:root</li><li dir="ltr">.dots__dot:hover</li><li dir="ltr">.thinking__step.is-active .thinking__mark</li><li dir="ltr">.thinking__step.is-done .thinking__mark</li><li dir="ltr">.chat-panel .question-box__field</li></ul>
+  </article><article class="sw" data-hex="#B3773D">
+    <div class="sw__chip" style="background:#B3773D;color:#fff">#B3773D</div>
+    <label class="sw__keep"><input type="radio" name="gold" value="#B3773D"> זה נשאר</label>
+    <p class="sw__count">20 שימושים · אפקט ×18 · מסגרת ×1 · רקע ×1</p>
+    <ul class="sw__where"><li dir="ltr">html:not(.embed) .chat-panel::after</li><li dir="ltr">.chat-panel .question-box__field:focus-within</li><li dir="ltr">.chat-panel .question-box__send:not(:disabled)</li><li dir="ltr">.chat-tab__body</li><li dir="ltr">.chat-panel .question-box__field::before, .chat-panel .question-box__field:focus-within::b…</li></ul>
+  </article><article class="sw" data-hex="#C78D52">
+    <div class="sw__chip" style="background:#C78D52;color:#fff">#C78D52</div>
+    <label class="sw__keep"><input type="radio" name="gold" value="#C78D52"> זה נשאר</label>
+    <p class="sw__count">6 שימושים · אפקט ×5 · מסגרת ×1</p>
+    <ul class="sw__where"><li dir="ltr">html:not(.embed) .chat-panel::after</li><li dir="ltr">.chat-panel .question-box__field</li><li dir="ltr">.chat-panel .question-box__field:focus-within</li><li dir="ltr">.chat-panel .question-box__send:not(:disabled)</li><li dir="ltr">.chat-panel .question-box__new:focus-visible</li></ul>
+  </article><article class="sw" data-hex="#C67F05">
+    <div class="sw__chip" style="background:#C67F05;color:#fff">#C67F05</div>
+    <label class="sw__keep"><input type="radio" name="gold" value="#C67F05"> זה נשאר</label>
+    <p class="sw__count">5 שימושים · קו אייקון ×1 · טקסט ×1 · רקע ×2 · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .seg-toggle__btn.is-active svg.ico, .chat-panel .seg-toggle__btn.is-active svg…</li><li dir="ltr">.chat-panel .seg-toggle__btn.is-active .aleph</li><li dir="ltr">html:not(.embed) .chat-panel > .chat-header::before, html:not(.embed) .chat-panel > .chat-…</li><li dir="ltr">.chat-panel .empty-state__example:active</li><li dir="ltr">.chat-panel .question-box__field:focus-within</li></ul>
+  </article><article class="sw" data-hex="#D4A56A">
+    <div class="sw__chip" style="background:#D4A56A;color:#221503">#D4A56A</div>
+    <label class="sw__keep"><input type="radio" name="gold" value="#D4A56A"> זה נשאר</label>
+    <p class="sw__count">2 שימושים · רקע ×2</p>
+    <ul class="sw__where"><li dir="ltr">html:not(.embed) .chat-panel > .chat-header::before, html:not(.embed) .chat-panel > .chat-…</li></ul>
+  </article><article class="sw" data-hex="#D32F2F">
+    <div class="sw__chip" style="background:#D32F2F;color:#fff">#D32F2F</div>
+    <label class="sw__keep"><input type="radio" name="gold" value="#D32F2F"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · טוקן ×1</p>
+    <ul class="sw__where"><li dir="ltr">:root</li></ul>
+  </article><article class="sw" data-hex="#DDB269">
+    <div class="sw__chip" style="background:#DDB269;color:#221503">#DDB269</div>
+    <label class="sw__keep"><input type="radio" name="gold" value="#DDB269"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · טוקן ×1</p>
+    <ul class="sw__where"><li dir="ltr">:root</li></ul>
+  </article><article class="sw" data-hex="#A7610F">
+    <div class="sw__chip" style="background:#A7610F;color:#fff">#A7610F</div>
+    <label class="sw__keep"><input type="radio" name="gold" value="#A7610F"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · טוקן ×1</p>
+    <ul class="sw__where"><li dir="ltr">:root</li></ul>
+  </article><article class="sw" data-hex="#E3BD85">
+    <div class="sw__chip" style="background:#E3BD85;color:#221503">#E3BD85</div>
+    <label class="sw__keep"><input type="radio" name="gold" value="#E3BD85"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · מסגרת ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__send:not(:disabled)</li></ul>
+  </article></div>
+  </section>
+  <section class="fam" data-fam="brown">
+    <h2>חום בינוני <span>3 גוונים</span></h2>
+    <p class="fam__desc">טקסט משני, אייקונים, ריחוף של טקסט</p>
+    <div class="fam__grid"><article class="sw" data-hex="#8A7660">
+    <div class="sw__chip" style="background:#8A7660;color:#fff">#8A7660</div>
+    <label class="sw__keep"><input type="radio" name="brown" value="#8A7660" checked> זה נשאר</label>
+    <p class="sw__count">3 שימושים · רקע ×1 · טקסט ×2</p>
+    <ul class="sw__where"><li dir="ltr">.scale__stop:not(.is-active):hover .scale__dot::before</li><li dir="ltr">.chat-panel .recent-item:hover .recent-item__when</li><li dir="ltr">.chat-panel .question-box__input::placeholder</li></ul>
+  </article><article class="sw" data-hex="#6B5742">
+    <div class="sw__chip" style="background:#6B5742;color:#fff">#6B5742</div>
+    <label class="sw__keep"><input type="radio" name="brown" value="#6B5742"> זה נשאר</label>
+    <p class="sw__count">3 שימושים · טקסט ×3</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .recent-item:hover .recent-item__title, .chat-panel .recent-item:hover .recent…</li><li dir="ltr">.chat-panel .settings-reset:hover</li><li dir="ltr">.answer-process__head:hover</li></ul>
+  </article><article class="sw" data-hex="#A99E8F">
+    <div class="sw__chip" style="background:#A99E8F;color:#221503">#A99E8F</div>
+    <label class="sw__keep"><input type="radio" name="brown" value="#A99E8F"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · טוקן ×1</p>
+    <ul class="sw__where"><li dir="ltr">:root</li></ul>
+  </article></div>
+  </section>
+  <section class="fam" data-fam="dark">
+    <h2>חום כהה <span>7 גוונים</span></h2>
+    <p class="fam__desc">טקסט ראשי, כפתור השליחה</p>
+    <div class="fam__grid"><article class="sw" data-hex="#221503">
+    <div class="sw__chip" style="background:#221503;color:#fff">#221503</div>
+    <label class="sw__keep"><input type="radio" name="dark" value="#221503" checked> זה נשאר</label>
+    <p class="sw__count">15 שימושים · טוקן ×2 · טקסט ×9 · קו אייקון ×3 · רקע ×1</p>
+    <ul class="sw__where"><li dir="ltr">:root</li><li dir="ltr">.book-item__dots:hover, .book-item__dots[aria-expanded="true"]</li><li dir="ltr">.quote__text</li><li dir="ltr">.quote__actions .quote__open:hover svg</li><li dir="ltr">.cite-preview__text</li></ul>
+  </article><article class="sw" data-hex="#554836">
+    <div class="sw__chip" style="background:#554836;color:#fff">#554836</div>
+    <label class="sw__keep"><input type="radio" name="dark" value="#554836"> זה נשאר</label>
+    <p class="sw__count">15 שימושים · טוקן ×3 · מסגרת ×1 · טקסט ×5 · קו אייקון ×3 · רקע ×3</p>
+    <ul class="sw__where"><li dir="ltr">:root</li><li dir="ltr">.book-item__dots:focus-visible</li><li dir="ltr">.cite__badge</li><li dir="ltr">.chat-panel .seg-toggle__btn .aleph</li><li dir="ltr">.chat-panel .empty-state__sub</li></ul>
+  </article><article class="sw" data-hex="#7A4F05">
+    <div class="sw__chip" style="background:#7A4F05;color:#fff">#7A4F05</div>
+    <label class="sw__keep"><input type="radio" name="dark" value="#7A4F05"> זה נשאר</label>
+    <p class="sw__count">6 שימושים · טקסט ×2 · קו אייקון ×4</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .empty-state__example:hover</li><li dir="ltr">.chat-panel .question-box__send:not(:disabled) svg.ico, .chat-panel .question-box__send:no…</li><li dir="ltr">.chat-panel > .chat-header .icon-btn:hover svg</li><li dir="ltr">.chat-panel > .chat-header .icon-btn:hover svg, .chat-panel > .chat-header .icon-btn:hover…</li><li dir="ltr">.chat-panel .level-btn:hover, .chat-panel .level-btn[aria-expanded="true"]</li></ul>
+  </article><article class="sw" data-hex="#864E0C">
+    <div class="sw__chip" style="background:#864E0C;color:#fff">#864E0C</div>
+    <label class="sw__keep"><input type="radio" name="dark" value="#864E0C"> זה נשאר</label>
+    <p class="sw__count">2 שימושים · טקסט ×2</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .scope-tab:hover</li><li dir="ltr">.chat-panel .scope-tab.is-active, .chat-panel .scope-tab.is-active:hover</li></ul>
+  </article><article class="sw" data-hex="#3B2410">
+    <div class="sw__chip" style="background:#3B2410;color:#fff">#3B2410</div>
+    <label class="sw__keep"><input type="radio" name="dark" value="#3B2410"> זה נשאר</label>
+    <p class="sw__count">2 שימושים · רקע ×2</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__send:not(:disabled)</li><li dir="ltr">.chat-panel .question-box__send:not(:disabled):hover</li></ul>
+  </article><article class="sw" data-hex="#5C3B1B">
+    <div class="sw__chip" style="background:#5C3B1B;color:#fff">#5C3B1B</div>
+    <label class="sw__keep"><input type="radio" name="dark" value="#5C3B1B"> זה נשאר</label>
+    <p class="sw__count">2 שימושים · רקע ×1 · קו אייקון ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__send:not(:disabled)</li><li dir="ltr">.chat-panel .question-box__send:disabled svg, .chat-panel .question-box__send:disabled svg…</li></ul>
+  </article><article class="sw" data-hex="#774C03">
+    <div class="sw__chip" style="background:#774C03;color:#fff">#774C03</div>
+    <label class="sw__keep"><input type="radio" name="dark" value="#774C03"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · טוקן ×1</p>
+    <ul class="sw__where"><li dir="ltr">:root</li></ul>
+  </article></div>
+  </section>
+  <section class="fam" data-fam="white">
+    <h2>לבן <span>1 גוונים</span></h2>
+    <p class="fam__desc"></p>
+    <div class="fam__grid"><article class="sw" data-hex="#FFFFFF">
+    <div class="sw__chip" style="background:#FFFFFF;color:#221503">#FFFFFF</div>
+    <label class="sw__keep"><input type="radio" name="white" value="#FFFFFF" checked> זה נשאר</label>
+    <p class="sw__count">51 שימושים · טוקן ×4 · רקע ×22 · טקסט ×6 · קו אייקון ×3 · אפקט ×12 · מסגרת ×3 · צל ×1</p>
+    <ul class="sw__where"><li dir="ltr">:root</li><li dir="ltr">.seg-toggle__btn.is-active, .book-toggle .seg-toggle__btn.is-active, .book-item .book-item…</li><li dir="ltr">.scale__stop.is-active .scale__dot::before</li><li dir="ltr">.instr__addbtn</li><li dir="ltr">.instr__addbtn svg.ico, .instr__addbtn svg.ico path:not(.fill):not(.edge)</li></ul>
+  </article></div>
+  </section>
+  <section class="fam" data-fam="effect">
+    <h2>צבעי אפקטים (בגרדיינטים בלבד) <span>23 גוונים</span></h2>
+    <p class="fam__desc">האור הרץ, הזוהר, הברק, מסגרת הזהב. לא מחליפים אותם, הם כאן רק לידיעה</p>
+    <div class="fam__grid"><article class="sw" data-hex="#F3C46B">
+    <div class="sw__chip" style="background:#F3C46B;color:#221503">#F3C46B</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#F3C46B" checked> זה נשאר</label>
+    <p class="sw__count">16 שימושים · אפקט ×16</p>
+    <ul class="sw__where"><li dir="ltr">html:not(.embed) .chat-panel::after</li><li dir="ltr">.chat-panel .question-box__field::before, .chat-panel .question-box__field:focus-within::b…</li><li dir="ltr">.chat-panel .question-box__field:not(:focus-within)::before</li><li dir="ltr">.chat-panel:has(.panel-body:not(.is-empty):not(.is-thinking)) .question-box__field::before…</li></ul>
+  </article><article class="sw" data-hex="#FFF6DC">
+    <div class="sw__chip" style="background:#FFF6DC;color:#221503">#FFF6DC</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#FFF6DC"> זה נשאר</label>
+    <p class="sw__count">10 שימושים · אפקט ×10</p>
+    <ul class="sw__where"><li dir="ltr">html:not(.embed) .chat-panel::after</li><li dir="ltr">.chat-panel .question-box__field::before, .chat-panel .question-box__field:focus-within::b…</li><li dir="ltr">.chat-panel .question-box__field:not(:focus-within)::before</li></ul>
+  </article><article class="sw" data-hex="#FF9A9E">
+    <div class="sw__chip" style="background:#FF9A9E;color:#221503">#FF9A9E</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#FF9A9E"> זה נשאר</label>
+    <p class="sw__count">2 שימושים · אפקט ×2</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__field:focus-within::before</li></ul>
+  </article><article class="sw" data-hex="#DCB078">
+    <div class="sw__chip" style="background:#DCB078;color:#221503">#DCB078</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#DCB078"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">html:not(.embed) .chat-panel::after</li></ul>
+  </article><article class="sw" data-hex="#E6C48C">
+    <div class="sw__chip" style="background:#E6C48C;color:#221503">#E6C48C</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#E6C48C"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__field</li></ul>
+  </article><article class="sw" data-hex="#F0C36A">
+    <div class="sw__chip" style="background:#F0C36A;color:#221503">#F0C36A</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#F0C36A"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__field:focus-within</li></ul>
+  </article><article class="sw" data-hex="#7D5104">
+    <div class="sw__chip" style="background:#7D5104;color:#fff">#7D5104</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#7D5104"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__field:focus-within</li></ul>
+  </article><article class="sw" data-hex="#EBCB94">
+    <div class="sw__chip" style="background:#EBCB94;color:#221503">#EBCB94</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#EBCB94"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__field:focus-within</li></ul>
+  </article><article class="sw" data-hex="#A8700A">
+    <div class="sw__chip" style="background:#A8700A;color:#fff">#A8700A</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#A8700A"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__field:focus-within</li></ul>
+  </article><article class="sw" data-hex="#E9BD72">
+    <div class="sw__chip" style="background:#E9BD72;color:#221503">#E9BD72</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#E9BD72"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__field:focus-within</li></ul>
+  </article><article class="sw" data-hex="#8A5A08">
+    <div class="sw__chip" style="background:#8A5A08;color:#fff">#8A5A08</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#8A5A08"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__field:focus-within</li></ul>
+  </article><article class="sw" data-hex="#D29A5F">
+    <div class="sw__chip" style="background:#D29A5F;color:#fff">#D29A5F</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#D29A5F"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__send:not(:disabled):hover</li></ul>
+  </article><article class="sw" data-hex="#BD8143">
+    <div class="sw__chip" style="background:#BD8143;color:#fff">#BD8143</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#BD8143"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__send:not(:disabled):hover</li></ul>
+  </article><article class="sw" data-hex="#FFE9CF">
+    <div class="sw__chip" style="background:#FFE9CF;color:#221503">#FFE9CF</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#FFE9CF"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__send:not(:disabled)</li></ul>
+  </article><article class="sw" data-hex="#FBD7A8">
+    <div class="sw__chip" style="background:#FBD7A8;color:#221503">#FBD7A8</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#FBD7A8"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__send:not(:disabled)</li></ul>
+  </article><article class="sw" data-hex="#FFE2C0">
+    <div class="sw__chip" style="background:#FFE2C0;color:#221503">#FFE2C0</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#FFE2C0"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__send:not(:disabled):hover</li></ul>
+  </article><article class="sw" data-hex="#F7C98C">
+    <div class="sw__chip" style="background:#F7C98C;color:#221503">#F7C98C</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#F7C98C"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__send:not(:disabled):hover</li></ul>
+  </article><article class="sw" data-hex="#B97D33">
+    <div class="sw__chip" style="background:#B97D33;color:#fff">#B97D33</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#B97D33"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-tab__body</li></ul>
+  </article><article class="sw" data-hex="#D9A05A">
+    <div class="sw__chip" style="background:#D9A05A;color:#221503">#D9A05A</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#D9A05A"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-tab__body</li></ul>
+  </article><article class="sw" data-hex="#FECF6B">
+    <div class="sw__chip" style="background:#FECF6B;color:#221503">#FECF6B</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#FECF6B"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__field:focus-within::before</li></ul>
+  </article><article class="sw" data-hex="#B5E7A0">
+    <div class="sw__chip" style="background:#B5E7A0;color:#221503">#B5E7A0</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#B5E7A0"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__field:focus-within::before</li></ul>
+  </article><article class="sw" data-hex="#8FD3F4">
+    <div class="sw__chip" style="background:#8FD3F4;color:#221503">#8FD3F4</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#8FD3F4"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__field:focus-within::before</li></ul>
+  </article><article class="sw" data-hex="#C5A3FF">
+    <div class="sw__chip" style="background:#C5A3FF;color:#221503">#C5A3FF</div>
+    <label class="sw__keep"><input type="radio" name="effect" value="#C5A3FF"> זה נשאר</label>
+    <p class="sw__count">1 שימושים · אפקט ×1</p>
+    <ul class="sw__where"><li dir="ltr">.chat-panel .question-box__field:focus-within::before</li></ul>
+  </article></div>
+  </section>
+<div class="bar"><textarea readonly id="out"></textarea><button type="button" id="copy">העתקת הבחירה</button></div>
+<script>
+  const out = document.getElementById('out');
+  const sync = () => {
+    const lines = [];
+    document.querySelectorAll('.fam').forEach(f => {
+      const keep = f.querySelector('input:checked')?.value;
+      f.querySelectorAll('.sw').forEach(s => s.classList.toggle('is-keep', s.dataset.hex === keep));
+      const rest = [...f.querySelectorAll('.sw')].map(s => s.dataset.hex).filter(h => h !== keep);
+      lines.push(f.dataset.fam + ': keep ' + keep + (rest.length ? ' <- ' + rest.join(', ') : ''));
+    });
+    out.value = lines.join('\n');
+  };
+  document.addEventListener('change', sync);
+  document.getElementById('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(out.value); document.getElementById('copy').textContent = 'הועתק'; } catch { out.select(); } });
+  sync();
+</script>
+</body></html>

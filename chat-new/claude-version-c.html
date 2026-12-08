@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיחה עם הספרים · אפשרות ג׳ (מחשב)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Option C, desktop — "night study". Three columns that use the whole window:
+   history rail · the answer as an editorial page · a permanent source desk that follows the footnotes. */
+:root {
+  --bg: #101217; --bg-2: #171A21; --bg-3: #1F232C; --bg-4: #2A2F3A;
+  --ink: #ECE8DF; --ink-2: #A6A39B; --ink-3: #6D6E73;
+  --gold: #E3B04B; --gold-2: #C8913A;
+  --line: rgba(255, 255, 255, .08);
+  --serif: 'Frank Ruhl Libre', serif; --sans: 'Heebo', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+svg { display: block; }
+.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+kbd { font: 500 11px/1 var(--sans); padding: 3px 6px; border-radius: 5px; background: var(--bg-4); color: var(--ink-2); }
+
+.app { display: grid; grid-template-columns: 264px minmax(0, 1fr) 420px; height: 100vh; background: radial-gradient(90% 55% at 50% -15%, #20243A 0%, var(--bg) 62%); }
+.app.no-desk { grid-template-columns: 264px minmax(0, 1fr) 0px; }
+
+/* ---------- rail: conversations ---------- */
+.rail { border-inline-end: 1px solid var(--line); background: rgba(0,0,0,.18); display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.rail__top { padding: 18px 16px 10px; display: flex; flex-direction: column; gap: 14px; }
+.brand { font: 900 19px/1 var(--serif); letter-spacing: .3px; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.brand i { width: 8px; height: 8px; border-radius: 2px; background: var(--gold); transform: rotate(45deg); }
+.newchat { height: 38px; border-radius: 10px; background: var(--bg-3); display: flex; align-items: center; justify-content: space-between; padding: 0 12px; color: var(--ink); font-size: 13.5px; transition: background .12s; }
+.newchat:hover { background: var(--bg-4); }
+.rail h6 { margin: 10px 18px 4px; font-size: 11px; letter-spacing: 1.2px; color: var(--ink-3); font-weight: 500; }
+.hist { list-style: none; margin: 0; padding: 0 8px; overflow-y: auto; flex: 1; scrollbar-width: thin; scrollbar-color: var(--bg-4) transparent; }
+.hist button { width: 100%; text-align: start; padding: 9px 10px; border-radius: 9px; font-size: 13.5px; line-height: 19px; color: var(--ink-2); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hist button:hover { background: var(--bg-3); color: var(--ink); }
+.hist button.on { background: var(--bg-3); color: var(--ink); box-shadow: inset 2px 0 0 var(--gold); }
+.rail__foot { padding: 12px 16px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--ink-2); }
+.rail__foot b { color: var(--gold); font-weight: 500; }
+
+/* ---------- center: the page ---------- */
+.center { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.top { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; font-size: 13px; color: var(--ink-3); }
+.top b { color: var(--ink-2); font-weight: 500; }
+.top .tools { display: flex; gap: 2px; }
+.ghost { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); transition: background .12s, color .12s; position: relative; }
+.ghost:hover { background: var(--bg-3); color: var(--ink); }
+.ghost[data-tip]:hover::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); inset-inline-start: 50%; transform: translateX(50%); background: var(--ink); color: #14161B; font: 500 11.5px/1 var(--sans); padding: 6px 9px; border-radius: 6px; white-space: nowrap; z-index: 5; }
+.page { flex: 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--bg-4) transparent; padding: 8px 32px 190px; }
+.col { max-width: 720px; margin-inline: auto; }
+
+.q small { display: block; font-size: 11px; letter-spacing: 1.6px; color: var(--gold-2); margin-bottom: 10px; }
+.q h1 { margin: 0 0 28px; font: 500 27px/38px var(--serif); color: var(--ink); max-width: 640px; }
+
+.shelf__head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; font-size: 13px; color: var(--ink-2); }
+.shelf__head button { color: var(--gold); font-weight: 500; font-size: 13px; padding: 4px 8px; margin: -4px -8px; border-radius: 6px; }
+.shelf__head button:hover { background: rgba(227,176,75,.1); }
+.shelf__row { display: flex; gap: 10px; align-items: flex-end; padding: 6px 4px 0; border-bottom: 5px solid #2B2418; position: relative; margin-bottom: 36px; }
+.shelf__row::after { content: ''; position: absolute; inset-inline: 0; bottom: -5px; height: 5px; background: linear-gradient(#3B3120, #241D11); border-radius: 0 0 3px 3px; }
+.spine { flex: none; width: 58px; border-radius: 5px 5px 0 0; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: transform .2s, box-shadow .2s; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 -2px 10px -4px rgba(0,0,0,.8); cursor: pointer; }
+.spine:hover { transform: translateY(-8px); }
+.spine::before, .spine::after { content: ''; position: absolute; inset-inline: 0; height: 2px; background: rgba(255,255,255,.3); }
+.spine::before { top: 12px; } .spine::after { bottom: 12px; }
+.spine span { writing-mode: vertical-rl; transform: rotate(180deg); font: 500 14px/1.1 var(--serif); color: rgba(255,255,255,.93); max-height: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spine em { position: absolute; top: 20px; inset-inline: 0; text-align: center; font: 700 12px/1 var(--sans); color: rgba(255,255,255,.85); font-style: normal; }
+.spine.is-hot { transform: translateY(-14px); box-shadow: inset 0 0 0 1.5px var(--gold), 0 14px 22px -10px rgba(227,176,75,.55); }
+
+.doc { font: 400 19px/33px var(--serif); color: #E4E0D6; }
+.doc h2 { margin: 0 0 4px; font: 900 42px/50px var(--serif); color: #fff; letter-spacing: -.4px; }
+.doc h3 { margin: 0 0 26px; font: 400 18px/26px var(--sans); color: var(--gold); letter-spacing: .3px; }
+.doc h3.mid { margin: 30px 0 10px; }
+.doc p { margin: 0 0 18px; text-wrap: pretty; }
+.doc b { font-weight: 700; color: #fff; }
+.doc p:first-of-type::first-letter { float: inline-start; font: 900 52px/46px var(--serif); color: var(--gold); padding-inline-end: 10px; padding-top: 8px; margin-bottom: -6px; }
+.doc blockquote { margin: 30px auto; max-width: 560px; text-align: center; font: 300 26px/40px var(--serif); color: #fff; }
+.doc blockquote::before, .doc blockquote::after { content: ''; display: block; width: 44px; height: 1px; background: var(--gold-2); margin: 0 auto 18px; }
+.doc blockquote::after { margin: 18px auto 0; }
+.fn { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; margin-inline: 4px; vertical-align: 8px; border-radius: 10px; background: rgba(227,176,75,.16); color: var(--gold); font: 700 11.5px/1 var(--sans); transition: background .12s, color .12s; }
+.fn:hover, .fn.is-hot { background: var(--gold); color: #1A1305; }
+.origin { margin: 6px 0 22px; display: flex; align-items: center; gap: 12px; font: 400 13.5px/20px var(--sans); color: var(--ink-2); }
+.origin::before { content: ''; width: 28px; height: 1px; background: var(--ink-3); }
+.origin b { color: var(--ink); font-weight: 500; }
+.end { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 4px; color: var(--ink-3); font-size: 13px; }
+.end span { flex: 1; }
+
+/* ---------- composer: wide floating capsule ---------- */
+.dock { position: absolute; inset-inline: 32px; bottom: 22px; }
+.dock__in { max-width: 720px; margin-inline: auto; position: relative; }
+.capsule { background: rgba(30, 34, 44, .94); backdrop-filter: blur(16px); border-radius: 22px; box-shadow: 0 0 0 1px var(--line), 0 24px 50px -16px rgba(0,0,0,.75); padding: 8px 8px 8px 10px; transition: box-shadow .15s; }
+.capsule:focus-within { box-shadow: 0 0 0 1px rgba(227,176,75,.55), 0 0 0 4px rgba(227,176,75,.12), 0 24px 50px -16px rgba(0,0,0,.75); }
+.capsule textarea { width: 100%; border: 0; outline: 0; resize: none; background: none; color: var(--ink); font: 400 16px/24px var(--sans); padding: 10px 14px 6px; max-height: 140px; display: block; }
+.capsule textarea::placeholder { color: var(--ink-3); }
+.capsule__row { display: flex; align-items: center; gap: 4px; padding: 2px; }
+.chip { height: 32px; padding: 0 12px; border-radius: 16px; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--ink-2); transition: background .12s, color .12s; }
+.chip:hover, .chip[aria-expanded="true"] { background: var(--bg-4); color: var(--ink); }
+.chip .i { width: 15px; height: 15px; }
+.chip b { color: var(--gold); font-weight: 500; }
+.go { margin-inline-start: auto; height: 36px; padding: 0 16px 0 12px; border-radius: 18px; background: var(--gold); color: #1A1305; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13.5px; transition: background .12s, transform .12s; }
+.go:hover { background: #F0C463; }
+.go:active { transform: scale(.97); }
+.go:disabled { background: var(--bg-4); color: var(--ink-3); cursor: default; }
+.tiny { text-align: center; margin: 9px 0 0; font-size: 11.5px; color: var(--ink-3); }
+.pop { position: absolute; inset-inline: 0; bottom: calc(100% + 10px); max-width: 380px; background: rgba(26, 29, 38, .98); border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 24px 44px -10px rgba(0,0,0,.75); padding: 6px; display: none; }
+.pop.is-on { display: block; }
+.pop button.o { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; text-align: start; }
+.pop button.o:hover { background: var(--bg-3); }
+.o__t { flex: 1; font-size: 14px; } .o__t small { display: block; color: var(--ink-3); font-size: 12px; margin-top: 1px; }
+.o__d { color: var(--gold); font-size: 13px; font-weight: 500; }
+.o .i.tick { color: var(--gold); width: 16px; height: 16px; }
+.pop__foot { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px 6px; margin-top: 4px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+.pop__foot button { color: var(--gold); font-weight: 500; }
+
+/* ---------- the source desk (permanent column) ---------- */
+.desk { border-inline-start: 1px solid var(--line); background: var(--bg-2); display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.no-desk .desk { visibility: hidden; border: 0; }
+.desk__empty { margin: auto; text-align: center; padding: 0 40px; color: var(--ink-3); font-size: 14px; line-height: 22px; }
+.desk__empty svg { margin: 0 auto 14px; width: 40px; height: 40px; opacity: .5; }
+.desk__head { flex: none; padding: 20px 24px 14px; border-bottom: 1px solid var(--line); }
+.desk__row { display: flex; align-items: flex-start; gap: 12px; }
+.desk__row > div { flex: 1; min-width: 0; }
+.desk h4 { margin: 0; font: 700 20px/26px var(--serif); }
+.desk__head p { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
+.mode { display: inline-flex; background: var(--bg); border-radius: 10px; padding: 3px; margin-top: 14px; }
+.mode button { padding: 5px 14px; border-radius: 8px; font-size: 13px; color: var(--ink-2); }
+.mode button[aria-pressed="true"] { background: var(--bg-4); color: var(--ink); }
+.desk__list { flex: 1; overflow-y: auto; padding: 14px 20px 20px; display: flex; flex-direction: column; gap: 12px; scrollbar-width: thin; scrollbar-color: var(--bg-4) transparent; }
+.card { background: var(--bg); border-radius: 14px; padding: 16px 18px 12px; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .15s; }
+.card:hover { box-shadow: inset 0 0 0 1px rgba(227,176,75,.35); }
+.card__ref { display: inline-block; font: 500 11.5px/1 var(--sans); color: var(--gold); letter-spacing: .6px; margin-bottom: 10px; }
+.card p { margin: 0; font: 400 17.5px/30px var(--serif); color: #E4E0D6; }
+.card p.clamp { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.card mark { background: none; color: var(--gold); font-weight: 700; }
+.card img { width: 100%; border-radius: 8px; display: block; filter: invert(.9) hue-rotate(180deg) brightness(.95); }
+.card__acts { display: flex; align-items: center; gap: 2px; margin-top: 8px; }
+.card__acts .more { font-size: 12.5px; color: var(--gold); padding: 4px 8px; border-radius: 6px; margin-inline-end: auto; }
+.card__acts .more:hover { background: rgba(227,176,75,.1); }
+.card__acts .ghost { width: 32px; height: 32px; opacity: 0; transition: opacity .12s, background .12s; }
+.card:hover .ghost, .card:focus-within .ghost { opacity: 1; }
+.desk__foot { flex: none; padding: 12px 20px 16px; border-top: 1px solid var(--line); display: flex; gap: 8px; }
+.btn { flex: 1; height: 40px; border-radius: 12px; background: var(--bg-4); display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 13.5px; font-weight: 500; transition: background .12s; }
+.btn:hover { background: #343A47; }
+.btn.main { background: var(--gold); color: #1A1305; }
+.btn.main:hover { background: #F0C463; }
+
+/* ---------- settings: centered dialog ---------- */
+.scrim { position: fixed; inset: 0; background: rgba(5,6,9,.6); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 30; display: grid; place-items: center; }
+.scrim.is-on { opacity: 1; pointer-events: auto; }
+.dlg { width: 540px; max-height: 80vh; background: var(--bg-2); border-radius: 20px; box-shadow: 0 0 0 1px var(--line), 0 40px 90px -20px rgba(0,0,0,.8); display: flex; flex-direction: column; transform: translateY(10px) scale(.98); transition: transform .2s; }
+.scrim.is-on .dlg { transform: none; }
+.dlg__head { padding: 22px 28px 8px; } .dlg__head h4 { margin: 0; font: 700 22px/28px var(--serif); } .dlg__head p { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
+.dlg__body { overflow-y: auto; padding: 4px 28px 10px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; }
+.dlg__body h5 { grid-column: 1 / -1; margin: 18px 0 2px; font-size: 11px; letter-spacing: 1.3px; color: var(--gold-2); font-weight: 500; }
+.srow { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.srow.wide { grid-column: 1 / -1; }
+.srow span { flex: 1; }
+.stp { display: inline-flex; align-items: center; gap: 2px; }
+.stp button { width: 30px; height: 30px; border-radius: 50%; background: var(--bg-4); font-size: 16px; }
+.stp output { min-width: 36px; text-align: center; font-weight: 500; }
+.tog { width: 46px; height: 26px; border-radius: 13px; background: var(--bg-4); position: relative; flex: none; transition: background .15s; }
+.tog::after { content: ''; position: absolute; top: 3px; inset-inline-start: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink-2); transition: inset-inline-start .15s, background .15s; }
+.tog[aria-checked="true"] { background: rgba(227,176,75,.3); }
+.tog[aria-checked="true"]::after { inset-inline-start: 23px; background: var(--gold); }
+.dlg__foot { padding: 14px 28px 20px; display: flex; gap: 8px; justify-content: space-between; align-items: center; }
+.dlg__foot .btn { flex: none; padding: 0 28px; }
+.link { color: var(--ink-2); font-size: 13px; padding: 6px 8px; border-radius: 8px; } .link:hover { background: var(--bg-3); color: var(--ink); }
+
+.toast { position: fixed; top: 22px; inset-inline: 0; margin-inline: auto; width: max-content; max-width: 70vw; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: #14161B; font-size: 14px; font-weight: 500; opacity: 0; transform: translateY(-8px); transition: opacity .18s, transform .18s; pointer-events: none; z-index: 50; }
+.toast.on { opacity: 1; transform: none; }
+@media (max-width: 1180px) { .app { grid-template-columns: 0 minmax(0,1fr) 380px; } .rail { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app no-desk" id="app">
+  <aside class="rail">
+    <div class="rail__top">
+      <div class="brand"><i></i>אוצר החכמה</div>
+      <button class="newchat" type="button" id="new"><span>שיחה חדשה</span><kbd>Ctrl K</kbd></button>
+    </div>
+    <h6>שיחות קודמות</h6>
+    <ul class="hist" id="hist"></ul>
+    <div class="rail__foot"><span>נשארו לך <b id="bal">42 ◇</b></span><button class="link" id="buy" type="button">קנה עוד</button></div>
+  </aside>
+
+  <main class="center">
+    <div class="top">
+      <b id="topic"></b>
+      <div class="tools" id="tools"></div>
+    </div>
+    <div class="page" id="page"><div class="col">
+      <div class="q"><small>השאלה</small><h1 id="q"></h1></div>
+      <section class="shelf">
+        <div class="shelf__head"><span id="shelfinfo"></span><button id="all" type="button">הכל ברשימת הספרים ‹</button></div>
+        <div class="shelf__row" id="shelf"></div>
+      </section>
+      <article class="doc" id="doc"></article>
+      <div class="end" id="end"></div>
+    </div></div>
+
+    <div class="dock"><div class="dock__in">
+      <div class="pop" id="pop"></div>
+      <form class="capsule" id="form">
+        <textarea id="input" rows="1" placeholder="שאלו שאלת המשך…" aria-label="שאלת המשך"></textarea>
+        <div class="capsule__row">
+          <button class="go" id="go" type="submit" disabled><svg class="i" viewBox="0 0 24 24" style="stroke-width:1.8"><path d="M18 12H6M10.5 7.5L6 12L10.5 16.5"/></svg>שליחה</button>
+          <button class="chip" type="button" id="scopebtn" aria-haspopup="menu"><svg class="i" viewBox="0 0 24 24"><path d="M5 6.5C7 5.5 9.5 5.5 12 7c2.5-1.5 5-1.5 7-.5V18c-2-1-4.5-1-7 .5-2.5-1.5-5-1.5-7-.5V6.5Z"/></svg><span></span></button>
+          <button class="chip" type="button" id="levelbtn" aria-haspopup="menu"><span></span></button>
+          <button class="chip" type="button" id="setbtn"><svg class="i" viewBox="0 0 24 24"><path d="M9 6V11M9 13V18M15 6V9M15 12V18M7 13H11M13 9H17"/></svg>הגדרות</button>
+        </div>
+      </form>
+      <p class="tiny">תשובות AI עלולות לטעות · יש לבדוק היטב, ואין להסתמך עליהן להלכה</p>
+    </div></div>
+  </main>
+
+  <aside class="desk" id="desk"></aside>
+</div>
+<div class="scrim" id="scrim"><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import { sampleAnswer as A } from './sample-answer.js';
+const $ = s => document.querySelector(s);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const IC = {
+  copy: '<svg class="i" viewBox="0 0 24 24"><path d="M9 10.5C9 9.7 9.7 9 10.5 9h7c.8 0 1.5.7 1.5 1.5v7c0 .8-.7 1.5-1.5 1.5h-7c-.8 0-1.5-.7-1.5-1.5v-7Z"/><path d="M6.5 15c-.4 0-.8-.2-1.1-.5S5 13.9 5 13.5v-7c0-.4.2-.8.5-1.1S6.1 5 6.5 5h7c.4 0 .8.2 1.1.5s.4.7.4 1"/></svg>',
+  open: '<svg class="i" viewBox="0 0 24 24"><path d="M18 6L9.8 14.2M13.5 6H18V10.5M16.5 13.5V17.2c0 .4-.3.8-.8.8H6.7c-.4 0-.7-.4-.7-.8V8.3c0-.4.3-.8.7-.8h3.8"/></svg>',
+  share: '<svg class="i" viewBox="0 0 24 24"><circle cx="7" cy="12" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 11l6-3M9 13l6 3"/></svg>',
+  print: '<svg class="i" viewBox="0 0 24 24"><path d="M8.5 9V5.5h7V9M8.5 16H6.5c-.6 0-1-.5-1-1v-4.5C5.5 9.7 6.2 9 7 9h10c.8 0 1.5.7 1.5 1.5V15c0 .5-.4 1-1 1h-2M8.5 13h7v5.5h-7z"/></svg>',
+  edit: '<svg class="i" viewBox="0 0 24 24"><path d="M14.6 6.1c.5-.5 1.2-.5 1.7 0l1.6 1.6c.5.5.5 1.2 0 1.7L9.5 17.8 6 18.5l.7-3.5 7.9-8.9Z"/></svg>',
+  list: '<svg class="i" viewBox="0 0 24 24"><path d="M9 7h10M9 12h10M9 17h10M5 7h.01M5 12h.01M5 17h.01"/></svg>',
+  close: '<svg class="i" viewBox="0 0 24 24"><path d="M8 8l8 8M16 8l-8 8"/></svg>',
+  book: '<svg class="i" viewBox="0 0 24 24"><path d="M5 6.5C7 5.5 9.5 5.5 12 7c2.5-1.5 5-1.5 7-.5V18c-2-1-4.5-1-7 .5-2.5-1.5-5-1.5-7-.5V6.5Z"/><path d="M12 7v11.5"/></svg>',
+  tick: '<svg class="i tick" viewBox="0 0 24 24"><path d="M6 12.5L10 16.5L18 8"/></svg>',
+};
+let tt; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2000); };
+const NL = String.fromCharCode(10);
+
+// ---- data ----
+const books = new Map();
+try { const r = await fetch('/api/books?ids=' + A.sources.map(s => s.bookId).join(',')); if (r.ok) for (const b of await r.json()) books.set(b.id, b); } catch {}
+const name = id => { const b = books.get(id); return b && !b.missing ? (b.volume ? b.name + ' ' + b.volume : b.name) : 'ספר ' + id; };
+const author = id => books.get(id)?.authors ?? '';
+const total = A.sources.reduce((n, s) => n + s.quotes.length, 0);
+const COLORS = ['#7A3B2E', '#2F5D62', '#5B4B8A', '#7B6A2A', '#3D5A3D', '#8A4B6B'];
+const settings = { quoteView: 'text', fontSize: 'medium', books: 50, hits: 5, context: 3, smart: true };
+const plain = t => t.replace(/[⟪⟫]/g, '');
+
+// ---- rail ----
+const HIST = [A.topic, 'פירוש הרמב״ן על פרשת בראשית', 'מקורות לדין ביטול חמץ', 'שיחה על מידת הענווה בספרי המוסר', 'הלכות שבת בנוגע לחשמל'];
+HIST.forEach((t, i) => { const li = el('li'); const b = el('button', i === 0 ? 'on' : '', esc(t)); b.type = 'button'; b.onclick = () => toast(i ? 'פותח שיחה קודמת' : 'השיחה הנוכחית'); li.append(b); $('#hist').append(li); });
+$('#buy').onclick = () => toast('נפתח מסך הרכישה');
+$('#new').onclick = () => toast('שיחה חדשה');
+
+// ---- top ----
+$('#topic').textContent = A.topic;
+for (const [k, l] of [['copy', 'העתקת התשובה'], ['share', 'שיתוף'], ['print', 'הדפסה'], ['edit', 'עריכה']]) { const b = el('button', 'ghost', IC[k]); b.type = 'button'; b.dataset.tip = l; b.setAttribute('aria-label', l); b.onclick = async () => { if (k === 'copy') { try { await navigator.clipboard.writeText($('#doc').innerText); toast('התשובה הועתקה'); } catch {} } else toast(l); }; $('#tools').append(b); }
+
+// ---- question + shelf ----
+$('#q').textContent = A.question;
+$('#shelfinfo').textContent = 'נקראו ' + A.meta.booksRead + ' ספרים · ' + total + ' ציטוטים מ-' + A.sources.length + ' מהם';
+$('#all').onclick = () => toast('נפתחת רשימת הספרים בתוכנה');
+A.sources.forEach((s, i) => {
+  const b = el('button', 'spine', '<em>' + s.quotes.length + '</em><span>' + esc(name(s.bookId)) + '</span>');
+  b.style.background = 'linear-gradient(90deg, rgba(0,0,0,.25), rgba(255,255,255,.06) 40%, rgba(0,0,0,.2)), ' + COLORS[i % COLORS.length];
+  b.style.height = (150 + (i * 17) % 40) + 'px';
+  b.dataset.book = s.bookId; b.setAttribute('aria-label', name(s.bookId) + ', ' + s.quotes.length + ' ציטוטים');
+  b.onclick = () => showDesk(s.bookId);
+  $('#shelf').append(b);
+});
+
+// ---- answer ----
+const doc = $('#doc'); let fnNo = 0; let firstH3 = true;
+const mdInline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/[⟦⟧]/g, '');
+const fn = bookId => { fnNo++; return '<button class="fn" type="button" data-book="' + bookId + '" aria-label="הערה ' + fnNo + '">' + fnNo + '</button>'; };
+for (const b of A.body) {
+  if (b.type === 'title') doc.append(el('h2', null, esc(b.text)));
+  else if (b.type === 'heading') { doc.append(el('h3', firstH3 ? '' : 'mid', esc(b.text))); firstH3 = false; }
+  else if (b.type === 'p') doc.append(el('p', null, mdInline(b.text)));
+  else if (b.type === 'quote') doc.append(el('blockquote', null, mdInline(b.text) + (b.cite ? fn(b.cite.bookId) : '')));
+  else if (b.type === 'source') doc.append(el('div', 'origin', '<span>מתוך <b>' + esc(name(b.bookId)) + '</b>' + fn(b.bookId) + '</span>'));
+}
+doc.addEventListener('click', e => { const f = e.target.closest('.fn'); if (f) showDesk(Number(f.dataset.book), f); });
+$('#end').append(el('span', null, 'מעמיק · ' + A.meta.booksRead + ' ספרים · ' + A.meta.seconds + ' שניות · ' + A.meta.diamonds + ' ◇'));
+
+// ---- source desk ----
+const app = $('#app'), desk = $('#desk');
+function emptyDesk() { app.classList.add('no-desk'); desk.replaceChildren(); document.querySelectorAll('.spine, .fn').forEach(n => n.classList.remove('is-hot')); }
+function showDesk(bookId, fnEl) {
+  const s = A.sources.find(x => x.bookId === bookId);
+  app.classList.remove('no-desk');
+  document.querySelectorAll('.spine').forEach(n => n.classList.toggle('is-hot', Number(n.dataset.book) === bookId));
+  document.querySelectorAll('.fn').forEach(n => n.classList.toggle('is-hot', Number(n.dataset.book) === bookId));
+  const head = el('div', 'desk__head');
+  const row = el('div', 'desk__row', '<div><h4>' + esc(name(bookId)) + '</h4><p>' + esc(author(bookId)) + ' · ' + s.quotes.length + ' ציטוטים</p></div>');
+  const x = el('button', 'ghost', IC.close); x.type = 'button'; x.setAttribute('aria-label', 'סגירה'); x.onclick = emptyDesk; row.append(x);
+  const mode = el('div', 'mode');
+  for (const [v, l] of [['text', 'טקסט'], ['clip', 'גזיר']]) { const b = el('button', null, l); b.type = 'button'; b.setAttribute('aria-pressed', String(settings.quoteView === v)); b.onclick = () => { settings.quoteView = v; showDesk(bookId); }; mode.append(b); }
+  head.append(row, mode);
+  const list = el('div', 'desk__list');
+  for (const q of s.quotes) {
+    const label = q.ref ?? 'עמוד ' + q.page;
+    const card = el('div', 'card', '<span class="card__ref">' + esc(label) + '</span>');
+    let more = null;
+    if (settings.quoteView === 'clip') card.append(Object.assign(el('img'), { src: 'clip-sample.png', alt: 'גזיר מהספר' }));
+    else {
+      const p = el('p', null, esc(q.text).replace(/⟪(.+?)⟫/g, '<mark>$1</mark>'));
+      card.append(p);
+      if (plain(q.text).length > 230) { p.classList.add('clamp'); more = el('button', 'more', 'הצג עוד'); more.type = 'button'; more.onclick = () => { const c = p.classList.toggle('clamp'); more.textContent = c ? 'הצג עוד' : 'הצג פחות'; }; }
+    }
+    const acts = el('div', 'card__acts'); if (more) acts.append(more);
+    const cp = el('button', 'ghost', IC.copy); cp.type = 'button'; cp.dataset.tip = 'העתקה'; cp.setAttribute('aria-label', 'העתקה');
+    cp.onclick = async () => { try { await navigator.clipboard.writeText(plain(q.text)); toast('הציטוט הועתק'); } catch {} };
+    const op = el('button', 'ghost', IC.open); op.type = 'button'; op.dataset.tip = 'פתיחה בספר'; op.setAttribute('aria-label', 'פתיחה בספר'); op.onclick = () => toast('פותח ' + label);
+    acts.append(cp, op); card.append(acts); list.append(card);
+  }
+  const foot = el('div', 'desk__foot');
+  const ob = el('button', 'btn main', IC.open + 'פתח את הספר'); ob.type = 'button'; ob.onclick = () => toast('פותח את ' + name(bookId));
+  const ca = el('button', 'btn', IC.copy + 'העתק הכל'); ca.type = 'button'; ca.onclick = async () => { try { await navigator.clipboard.writeText(s.quotes.map(q => plain(q.text)).join(NL + NL)); toast('כל הציטוטים הועתקו'); } catch {} };
+  const ls = el('button', 'btn', IC.list + 'ברשימה'); ls.type = 'button'; ls.onclick = () => toast('נפתחת רשימת הספרים בתוכנה');
+  foot.append(ob, ca, ls);
+  desk.replaceChildren(head, list, foot);
+}
+
+// ---- composer ----
+const SCOPES = [['all', 'בכל הספרים'], ['list', 'ברשימה נוכחית'], ['marked', 'במסומנים'], ['book', 'בספר זה']];
+const LEVELS = [['fast', 'מהיר', 'תשובה קצרה וזריזה', 1], ['deep', 'מעמיק', 'קורא יותר ומצליב בין ספרים', 3], ['thorough', 'יסודי', 'הסריקה הרחבה ביותר', 6]];
+let scope = 'list', level = 'deep', balance = 42;
+const pop = $('#pop'), scopeBtn = $('#scopebtn'), levelBtn = $('#levelbtn');
+const lv = () => LEVELS.find(l => l[0] === level);
+function labels() { scopeBtn.querySelector('span').textContent = SCOPES.find(s => s[0] === scope)[1]; levelBtn.innerHTML = '<span><b>' + lv()[1] + '</b> · ' + lv()[3] + ' ◇</span>'; }
+function closePop() { pop.classList.remove('is-on'); scopeBtn.setAttribute('aria-expanded', 'false'); levelBtn.setAttribute('aria-expanded', 'false'); }
+function showPop(kind) {
+  if (pop.dataset.kind === kind && pop.classList.contains('is-on')) { closePop(); return; }
+  pop.dataset.kind = kind; pop.replaceChildren();
+  if (kind === 'scope') SCOPES.forEach(([id, l]) => { const b = el('button', 'o', '<span class="o__t">' + l + '</span>' + (id === scope ? IC.tick : '')); b.type = 'button'; b.onclick = () => { scope = id; closePop(); labels(); }; pop.append(b); });
+  else {
+    LEVELS.forEach(([id, l, d, c]) => { const b = el('button', 'o', '<span class="o__t">' + l + '<small>' + d + '</small></span><span class="o__d">' + c + ' ◇</span>' + (id === level ? IC.tick : '')); b.type = 'button'; b.onclick = () => { level = id; closePop(); labels(); }; pop.append(b); });
+    const f = el('div', 'pop__foot', '<span>נשארו לך <b style="color:var(--ink)">' + balance + ' ◇</b></span>'); const buy = el('button', null, 'קנה עוד'); buy.type = 'button'; buy.onclick = () => toast('נפתח מסך הרכישה'); f.append(buy); pop.append(f);
+  }
+  pop.classList.add('is-on'); scopeBtn.setAttribute('aria-expanded', String(kind === 'scope')); levelBtn.setAttribute('aria-expanded', String(kind === 'level'));
+}
+scopeBtn.onclick = e => { e.stopPropagation(); showPop('scope'); };
+levelBtn.onclick = e => { e.stopPropagation(); showPop('level'); };
+document.addEventListener('click', e => { if (!e.target.closest('.pop')) closePop(); });
+labels();
+const input = $('#input'), go = $('#go');
+input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 140) + 'px'; go.disabled = !input.value.trim(); });
+input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#form').requestSubmit(); } });
+$('#form').addEventListener('submit', e => { e.preventDefault(); if (!input.value.trim()) return; toast('נשלח · ' + SCOPES.find(s => s[0] === scope)[1] + ' · ' + lv()[1]); input.value = ''; input.dispatchEvent(new Event('input')); });
+
+// ---- settings dialog ----
+const scrim = $('#scrim'), dlg = $('#dlg');
+function openSettings() {
+  dlg.replaceChildren(el('div', 'dlg__head', '<h4>הגדרות מתקדמות</h4><p>איך הצ׳אט קורא ומציג את התשובות</p>'));
+  const body = el('div', 'dlg__body');
+  const sec = t => body.append(el('h5', null, t));
+  const step = (label, key, min, max, by) => { const r = el('div', 'srow', '<span>' + label + '</span>'); const st = el('div', 'stp'); const p = el('button', null, '+'), m = el('button', null, '−'), o = el('output', null, String(settings[key])); p.type = m.type = 'button'; p.onclick = () => { settings[key] = Math.min(max, settings[key] + by); o.textContent = settings[key]; }; m.onclick = () => { settings[key] = Math.max(min, settings[key] - by); o.textContent = settings[key]; }; st.append(p, o, m); r.append(st); body.append(r); };
+  const seg = (label, key, opts) => { const r = el('div', 'srow', '<span>' + label + '</span>'); const m = el('div', 'mode'); m.style.marginTop = '0'; const draw = () => { m.replaceChildren(...opts.map(([v, l]) => { const b = el('button', null, l); b.type = 'button'; b.setAttribute('aria-pressed', String(settings[key] === v)); b.onclick = () => { settings[key] = v; draw(); if (key === 'fontSize') doc.style.fontSize = { small: '17px', medium: '', large: '21px' }[v]; }; return b; })); }; draw(); r.append(m); body.append(r); };
+  sec('כמה לקרוא'); step('ספרים לקריאה', 'books', 10, 100, 10); step('ציטוטים מכל ספר', 'hits', 1, 10, 1); step('הקשר סביב הציטוט', 'context', 0, 8, 1);
+  sec('איך לחפש'); { const r = el('div', 'srow wide', '<span>מצב חכם · הרחבת החיפוש אוטומטית</span>'); const t = el('button', 'tog'); t.type = 'button'; t.setAttribute('role', 'switch'); t.setAttribute('aria-checked', String(settings.smart)); t.onclick = () => { settings.smart = !settings.smart; t.setAttribute('aria-checked', String(settings.smart)); }; r.append(t); body.append(r); }
+  sec('תצוגה'); seg('גודל כתב', 'fontSize', [['small', 'קטן'], ['medium', 'בינוני'], ['large', 'גדול']]); seg('ציטוטים כ…', 'quoteView', [['text', 'טקסט'], ['clip', 'גזיר']]);
+  const foot = el('div', 'dlg__foot'); const rs = el('button', 'link', 'איפוס לברירת מחדל'); rs.type = 'button'; rs.onclick = () => { Object.assign(settings, { quoteView: 'text', fontSize: 'medium', books: 50, hits: 5, context: 3, smart: true }); doc.style.fontSize = ''; openSettings(); };
+  const ok = el('button', 'btn main', 'אישור'); ok.type = 'button'; ok.onclick = () => { closeSettings(); toast('ההגדרות נשמרו'); };
+  foot.append(rs, ok); dlg.append(body, foot); scrim.classList.add('is-on'); ok.focus();
+}
+function closeSettings() { scrim.classList.remove('is-on'); const open = document.querySelector('.fn.is-hot'); if (!app.classList.contains('no-desk')) { const id = Number(document.querySelector('.spine.is-hot')?.dataset.book); if (id) showDesk(id); } }
+$('#setbtn').onclick = openSettings;
+scrim.addEventListener('click', e => { if (e.target === scrim) closeSettings(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (scrim.classList.contains('is-on')) closeSettings(); else if (pop.classList.contains('is-on')) closePop(); else emptyDesk(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); toast('שיחה חדשה'); }
+});
+</script>
+</body>
+</html>

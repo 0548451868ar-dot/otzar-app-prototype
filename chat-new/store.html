@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>החנות · אוצר AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* Store · "אוצר AI" section — draft 2 (1.12.2026), laid out on the plan-card references (price → full-width button → note → divider → ✓ list).
+   Only tokens.css and the chat's own pieces: chat-btn / primary #5C3B1B, chat-btn / secondary, the scope-tab look for the switch. Rules: ai-chat/PACKAGES-RULES.md */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg-surface); color: var(--text-primary); font-family: var(--font-ui); }
+.page { max-width: 960px; margin: 0 auto; padding: var(--spacing-24) var(--spacing-24) 140px; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-24); }
+.ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* head */
+.head { text-align: center; }
+.head h1 { margin: 0; font: 700 28px/36px var(--font-ui); }
+.head p { margin: var(--spacing-8) auto 0; max-width: 520px; font: 400 14px/20px var(--font-ui); color: var(--text-secondary); }
+
+/* switch: the scope-tab look (white, accent border, chip text), at the store's size */
+.switch { display: inline-flex; gap: var(--spacing-2); padding: var(--spacing-2); background: var(--bg-hover); border-radius: var(--radius-8); }
+.switch button { height: 36px; padding: 0 var(--spacing-16); border: 1px solid transparent; border-radius: var(--radius-6); background: transparent; color: var(--text-secondary); font: 400 14px/20px var(--font-ui); cursor: pointer; transition: color var(--motion-fast), background var(--motion-fast); }
+.switch button:hover { color: var(--text-primary); }
+.switch button[aria-selected="true"] { background: var(--bg-raised); border-color: var(--border-accent); color: var(--text-chip); font-weight: 600; }
+.switch button:focus-visible { outline: 2px solid var(--chat-accent); outline-offset: 2px; }
+
+/* balance strip — the chat's balance popover, in one row */
+.balance { width: 100%; max-width: 640px; display: flex; align-items: center; gap: var(--spacing-16); padding: var(--spacing-12) var(--spacing-16); background: var(--bg-raised); border: 1px solid var(--border-default); border-radius: var(--radius-8); font: 400 13px/18px var(--font-ui); }
+.balance__name { display: flex; align-items: center; gap: var(--spacing-6); font-weight: 700; white-space: nowrap; }
+.balance__mid { flex: 1; display: flex; flex-direction: column; gap: var(--spacing-4); min-width: 0; }
+.balance__mid b { font-weight: 700; }
+.balance__side { color: var(--text-secondary); font-size: 12px; white-space: nowrap; }
+.bar { height: 6px; border-radius: var(--radius-full); background: var(--bg-hover); overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--border-accent-strong); border-radius: inherit; }
+.bar.is-low > i { background: #EB5757; }
+.balance.is-empty { color: var(--text-secondary); }
+
+/* metal swatch (proposal, not approved yet) */
+.metal { width: 16px; height: 16px; border-radius: 50%; flex: none; box-shadow: inset 0 -1px 2px rgba(0,0,0,.25), inset 0 1px 1px rgba(255,255,255,.6); }
+.metal--copper { background: radial-gradient(circle at 35% 30%, #F0B58C, #B8693A 60%, #8A4A24); }
+.metal--silver { background: radial-gradient(circle at 35% 30%, #FFFFFF, #BFC3C7 60%, #8D9196); }
+.metal--gold   { background: radial-gradient(circle at 35% 30%, #FFE8A3, #D9A93B 60%, #A87A16); }
+
+/* lock note (top-ups without a package) */
+.lock { display: flex; align-items: center; gap: var(--spacing-8); padding: var(--spacing-8) var(--spacing-12); border-radius: var(--radius-8); background: var(--bg-hover); font: 400 13px/18px var(--font-ui); color: var(--text-secondary); }
+.lock[hidden] { display: none; }
+
+/* plan cards */
+.grid { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-16); align-items: stretch; }
+.plan { display: flex; flex-direction: column; background: var(--bg-raised); border: 1px solid var(--border-default); border-radius: var(--radius-16); box-shadow: var(--shadow-raised); transition: border-color var(--motion-fast); }
+.plan.is-picked, .plan.is-current { border: 2px solid var(--chat-accent); margin: -1px; }
+.plan__top { display: flex; flex-direction: column; gap: var(--spacing-4); padding: var(--spacing-24) var(--spacing-24) var(--spacing-20); }
+.plan__mine { min-height: 16px; font: 600 12px/16px var(--font-ui); color: var(--text-accent); }
+.plan__name { display: flex; align-items: center; gap: var(--spacing-8); font: 700 20px/28px var(--font-ui); }
+.plan__tag { font: 400 13px/18px var(--font-ui); color: var(--text-secondary); }
+.plan__price { display: flex; align-items: baseline; gap: var(--spacing-6); margin: var(--spacing-16) 0 var(--spacing-16); }
+.plan__price strong { font: 700 36px/40px var(--font-ui); }
+.plan__price span { font: 400 13px/16px var(--font-ui); color: var(--text-secondary); }
+.plan__note { margin-top: var(--spacing-8); text-align: center; font: 400 12px/16px var(--font-ui); color: var(--text-secondary); }
+.plan__list { margin: 0; padding: var(--spacing-20) var(--spacing-24) var(--spacing-24); border-top: 1px solid var(--border-default); list-style: none; display: flex; flex-direction: column; gap: var(--spacing-8); font: 400 13px/18px var(--font-ui); color: var(--text-secondary); }
+.plan__list .lead { color: var(--text-primary); }
+.plan__list li:not(.lead) { display: flex; gap: var(--spacing-8); }
+.plan__list li:not(.lead) .ico { width: 16px; height: 16px; margin-top: 1px; color: var(--text-accent); stroke-width: 1.6; }
+.plan__list b { color: var(--text-primary); font-weight: 600; }
+
+/* chat-btn / primary + secondary, full width in a card */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-6); height: 40px; padding: 0 var(--spacing-16); border-radius: var(--radius-8); font: 600 14px/20px var(--font-ui); cursor: pointer; text-decoration: none; transition: background var(--motion-fast); }
+.plan .btn { width: 100%; }
+.btn--primary { background: #5C3B1B; color: #FFF3E5; border: 0; }
+.btn--primary:hover { background: #4A2F15; }
+.btn--secondary { background: #fff; color: #554836; border: 1px solid #E8DFD2; }
+.btn--secondary:hover { background: #F2E8DB; }
+.btn:disabled, .btn:disabled:hover { background: var(--bg-hover); color: var(--text-disabled); border: 0; cursor: not-allowed; }
+.btn:focus-visible { outline: 2px solid var(--chat-accent); outline-offset: 2px; }
+.btn .ico { width: 16px; height: 16px; stroke-width: 2; }
+
+.fine { max-width: 640px; margin: 0; text-align: center; font: 400 12px/18px var(--font-ui); color: var(--text-secondary); }
+
+/* summary bar */
+.summary { position: fixed; inset: auto 0 0 0; background: var(--bg-raised); border-top: 1px solid var(--border-default); box-shadow: var(--shadow-panel); transform: translateY(0); transition: transform var(--motion-enter); }
+.summary[hidden] { display: block; transform: translateY(110%); }
+.summary__in { max-width: 960px; margin: 0 auto; padding: var(--spacing-12) var(--spacing-24); display: flex; align-items: center; gap: var(--spacing-16); }
+.summary__items { flex: 1; font: 400 13px/18px var(--font-ui); color: var(--text-secondary); }
+.summary__items b { color: var(--text-primary); font-weight: 600; }
+.summary__total { font: 700 18px/24px var(--font-ui); }
+
+/* demo switch (local only) */
+.demo { display: flex; gap: 4px; padding: 4px; background: var(--bg-raised); border: 1px solid var(--border-default); border-radius: var(--radius-full); font: 400 11px/14px var(--font-ui); }
+.demo a { padding: 4px 8px; border-radius: var(--radius-full); color: var(--text-secondary); text-decoration: none; }
+.demo a.is-on { background: var(--bg-selected); color: var(--text-chip); font-weight: 600; }
+
+/* ---------- glass: the chat's look — soft gold/peach circles drifting behind frosted white panes ---------- */
+body { background: var(--bg-page); }
+.decor { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.decor i { position: absolute; width: 62vw; aspect-ratio: 1 / .8; border-radius: 50%; }
+/* the chat's gaussian-like fall-off, so no edge shows */
+.decor .c1 { top: 18vh; left: -6vw; animation: c1 30s ease-in-out infinite;
+  background: radial-gradient(closest-side, rgba(214,158,84,.78) 0%, rgba(214,158,84,.62) 18%, rgba(214,158,84,.38) 38%, rgba(214,158,84,.17) 58%, rgba(214,158,84,.05) 78%, rgba(214,158,84,0) 100%); }
+.decor .c2 { top: 34vh; right: -10vw; animation: c2 34s ease-in-out infinite;
+  background: radial-gradient(closest-side, rgba(228,178,140,.7) 0%, rgba(228,178,140,.55) 18%, rgba(228,178,140,.34) 38%, rgba(228,178,140,.15) 58%, rgba(228,178,140,.05) 78%, rgba(228,178,140,0) 100%); }
+.decor .c3 { bottom: -30vw; left: 20vw; width: 56vw; animation: c3 40s ease-in-out infinite; /* the sand-rose one, low, as under the chat's prompt row */
+  background: radial-gradient(closest-side, rgba(236,160,130,.45) 0%, rgba(236,160,130,.36) 15%, rgba(236,160,130,.26) 30%, rgba(236,160,130,.15) 48%, rgba(236,160,130,.07) 64%, rgba(236,160,130,.03) 80%, rgba(236,160,130,0) 100%); }
+@keyframes c1 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(38vw, 10vw); } }
+@keyframes c2 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-40vw, 6vw); } }
+@keyframes c3 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-14vw, -6vw); } }
+
+/* frosted panes (the chat's .proc__pop glass) */
+.plan, .balance, .switch, .lock, .demo {
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 24px rgba(34, 21, 3, 0.08), 0 0 0 1px rgba(198, 127, 5, 0.12);
+}
+.plan { background: rgba(255, 255, 255, 0.4); }
+.plan:hover { background: rgba(255, 255, 255, 0.55); }
+.plan.is-picked, .plan.is-current { border: 1px solid rgba(255, 255, 255, 0.9); margin: 0; box-shadow: 0 10px 32px rgba(34, 21, 3, 0.12), 0 0 0 2px var(--chat-accent); background: rgba(255, 255, 255, 0.72); }
+.plan__list { border-top-color: rgba(198, 127, 5, 0.14); }
+.switch { padding: var(--spacing-4); }
+.switch button[aria-selected="true"] { background: rgba(255, 255, 255, 0.9); }
+.lock { color: var(--text-secondary); }
+.bar { background: rgba(198, 127, 5, 0.12); }
+.btn--secondary { background: rgba(255, 255, 255, 0.7); }
+.btn:disabled, .btn:disabled:hover { background: rgba(198, 127, 5, 0.08); }
+.summary { background: rgba(255, 255, 255, 0.72); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); border-top: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 -6px 24px rgba(34, 21, 3, 0.08), 0 -1px 0 rgba(198, 127, 5, 0.12); }
+
+@media (max-width: 780px) { .grid { grid-template-columns: 1fr; } .balance { flex-wrap: wrap; } }
+@media (prefers-reduced-motion: reduce) { .decor i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-coins" viewBox="0 0 24 24"><path d="M19 6c0 1.657-3.134 3-7 3S5 7.657 5 6s3.134-3 7-3 7 1.343 7 3ZM5 6v12c0 1.657 3.134 3 7 3s7-1.343 7-3V6M5 10c0 1.657 3.134 3 7 3s7-1.343 7-3M5 14c0 1.657 3.134 3 7 3s7-1.343 7-3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+</svg>
+
+<div class="decor" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div>
+
+<main class="page" id="ai">
+  <nav class="demo" aria-label="מצב לדוגמה"></nav>
+
+  <header class="head">
+    <h1>אוצר AI</h1>
+    <p>שואלים את הספרים בצ'אט, וכל תשובה מורידה קרדיטים לפי העלות בפועל.</p>
+  </header>
+
+  <div class="switch" role="tablist" aria-label="סוג רכישה">
+    <button type="button" role="tab" id="tab-pkg" aria-controls="grid" data-tab="pkg">חבילה חודשית</button>
+    <button type="button" role="tab" id="tab-topup" aria-controls="grid" data-tab="topup">השלמה</button>
+  </div>
+
+  <div class="balance" id="balance" aria-live="polite"></div>
+
+  <div class="lock" id="lock" hidden><svg class="ico"><use href="#i-lock"/></svg><span>אפשר לקנות השלמה רק כשיש חבילה פעילה, או יחד עם חבילה.</span></div>
+
+  <div class="grid" id="grid" role="tabpanel"></div>
+
+  <p class="fine" id="fine"></p>
+</main>
+
+<div class="summary" id="summary" role="region" aria-label="סיכום" hidden>
+  <div class="summary__in">
+    <div class="summary__items" id="sum-items"></div>
+    <div class="summary__total" id="sum-total"></div>
+    <button class="btn btn--primary" id="pay" type="button">לתשלום</button>
+  </div>
+</div>
+
+<script type="module">
+// the same lists the chat uses (plan.js), in the store's order and words
+const PACKAGES = [
+  { id: 'copper', name: 'נחושת', credits: 2000,  ils: 30,  tag: 'להתחלה ולשאלות מזדמנות' },
+  { id: 'silver', name: 'כסף',   credits: 7000,  ils: 90,  tag: 'ללימוד ועיון קבוע' },
+  { id: 'gold',   name: 'זהב',   credits: 16000, ils: 200, tag: 'למחקר ולשימוש יומיומי' },
+];
+const TOPUPS = [
+  { id: 'copper', name: 'השלמת נחושת', credits: 1000, ils: 20 },
+  { id: 'silver', name: 'השלמת כסף',   credits: 3000, ils: 50 },
+  { id: 'gold',   name: 'השלמת זהב',   credits: 6500, ils: 100 },
+];
+const num = n => n.toLocaleString('en-US');
+const fmtDate = d => [d.getDate(), d.getMonth() + 1].map(x => String(x).padStart(2, '0')).join('/') + '/' + d.getFullYear();
+const perIls = p => p.credits / p.ils;
+const moreThanCopper = p => Math.round((perIls(p) / perIls(PACKAGES[0]) - 1) * 100); // silver 17%, gold 20%
+const check = '<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>';
+
+// demo: ?state=active|low|none|ended ; ?reason=extend|buy|renew|package (from the chat)
+const STATES = {
+  active: { label: 'חבילה פעילה', pkg: 'copper', left: 1587, topup: 0 },
+  low:    { label: 'נשארו מעט',  pkg: 'copper', left: 10,   topup: 0 },
+  none:   { label: 'אין חבילה' },
+  ended:  { label: 'החבילה הסתיימה', ended: true },
+};
+const q = new URLSearchParams(location.search);
+const stateKey = STATES[q.get('state')] ? q.get('state') : 'active';
+const S = STATES[stateKey];
+const active = !!S.pkg;
+const until = new Date(); until.setDate(until.getDate() + 29);
+
+const demo = document.querySelector('.demo');
+for (const [k, s] of Object.entries(STATES)) {
+  const a = document.createElement('a');
+  const u = new URL(location.href); u.searchParams.set('state', k); a.href = u.search;
+  a.textContent = s.label; if (k === stateKey) a.className = 'is-on';
+  demo.append(a);
+}
+
+// balance strip
+const bal = document.getElementById('balance');
+if (active) {
+  const p = PACKAGES.find(x => x.id === S.pkg);
+  const pct = Math.round((S.left / p.credits) * 100);
+  bal.innerHTML = `
+    <span class="balance__name"><span class="metal metal--${p.id}"></span>חבילת ${p.name}</span>
+    <span class="balance__mid"><span>נותרו <b>${num(S.left)}</b> מתוך ${num(p.credits)} קרדיטים${S.topup ? ` · השלמה: ${num(S.topup)}` : ''}</span>
+      <span class="bar${pct < 5 ? ' is-low' : ''}" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="קרדיטים שנותרו"><i style="width:${pct}%"></i></span></span>
+    <span class="balance__side">בתוקף עד ${fmtDate(until)}</span>`;
+} else {
+  bal.classList.add('is-empty');
+  bal.innerHTML = `<span class="balance__name"><svg class="ico"><use href="#i-coins"/></svg>${S.ended ? 'החבילה הסתיימה' : 'אין חבילה פעילה'}</span>
+    <span class="balance__mid">${S.ended ? 'יתרת ההשלמות נמחקה עם סיום החבילה. בחרו חבילה כדי להמשיך לשאול.' : 'בחרו חבילה כדי להתחיל לשאול בצ\'אט.'}</span>`;
+}
+
+let tab = 'pkg';
+const pick = { pkg: null, topup: null };
+const grid = document.getElementById('grid');
+
+function pkgCard(p) {
+  const isCurrent = active && p.id === S.pkg;
+  const picked = pick.pkg === p.id;
+  let btn;
+  if (isCurrent) btn = `<button class="btn" type="button" disabled>החבילה הנוכחית</button>`;
+  else if (active) btn = `<button class="btn" type="button" disabled>אפשר לעבור בחידוש</button>`;
+  else if (picked) btn = `<button class="btn btn--secondary" type="button" data-pick="pkg" data-id="${p.id}">${check}נבחרה</button>`;
+  else btn = `<button class="btn btn--primary" type="button" data-pick="pkg" data-id="${p.id}">בחירת חבילת ${p.name}</button>`;
+  const note = isCurrent ? `בתוקף עד ${fmtDate(until)}` : 'לחודש מיום התשלום · בלי חידוש אוטומטי';
+  const extra = moreThanCopper(p);
+  return `<article class="plan${isCurrent ? ' is-current' : ''}${picked ? ' is-picked' : ''}">
+    <div class="plan__top">
+      <span class="plan__mine">${isCurrent ? 'החבילה שלך' : ''}</span>
+      <span class="plan__name"><span class="metal metal--${p.id}"></span>חבילת ${p.name}</span>
+      <span class="plan__tag">${p.tag}</span>
+      <div class="plan__price"><strong>${p.ils} ₪</strong><span>לחודש</span></div>
+      ${btn}
+      <span class="plan__note">${note}</span>
+    </div>
+    <ul class="plan__list">
+      <li class="lead">מה כלול:</li>
+      <li>${check}<span><b>${num(p.credits)} קרדיטים</b> לחודש</span></li>
+      ${extra > 0 ? `<li>${check}<span><b>${extra}% יותר קרדיטים</b> לכל שקל, לעומת נחושת</span></li>` : ''}
+      <li>${check}<span>כל עומקי החיפוש: 50, 200 ו-400 מקורות</span></li>
+      <li>${check}<span>אפשר להוסיף השלמה בכל זמן</span></li>
+    </ul>
+  </article>`;
+}
+
+function topupCard(t) {
+  const locked = !active && !pick.pkg;
+  const picked = pick.topup === t.id;
+  let btn;
+  if (locked) btn = `<button class="btn" type="button" disabled>בחרו קודם חבילה</button>`;
+  else if (picked) btn = `<button class="btn btn--secondary" type="button" data-pick="topup" data-id="${t.id}">${check}נבחרה</button>`;
+  else btn = `<button class="btn btn--primary" type="button" data-pick="topup" data-id="${t.id}">בחירת ${t.name}</button>`;
+  return `<article class="plan${picked ? ' is-picked' : ''}">
+    <div class="plan__top">
+      <span class="plan__mine"></span>
+      <span class="plan__name"><span class="metal metal--${t.id}"></span>${t.name}</span>
+      <span class="plan__tag">${num(t.credits)} קרדיטים נוספים</span>
+      <div class="plan__price"><strong>${t.ils} ₪</strong><span>חד-פעמי</span></div>
+      ${btn}
+      <span class="plan__note">נוספת ליתרה מיד</span>
+    </div>
+    <ul class="plan__list">
+      <li class="lead">איך זה עובד:</li>
+      <li>${check}<span><b>${num(t.credits)} קרדיטים</b>, בתשלום אחד</span></li>
+      <li>${check}<span>מנוצלים אחרי קרדיטי החודש</span></li>
+      <li>${check}<span>עוברים לחודש הבא כל עוד יש חבילה פעילה ברצף</span></li>
+    </ul>
+  </article>`;
+}
+
+const FINE = {
+  pkg: 'אין שדרוג או שנמוך באמצע החודש: צריכים עוד, מוסיפים השלמה. קרדיטים שלא נוצלו עד סוף החודש הולכים לאיבוד. גם במנוי קבוצתי, הקרדיטים שייכים למי שמשתמש בצ\'אט.',
+  topup: 'קודם מנוצלים קרדיטי החודש, ואחר כך קרדיטי ההשלמה. יום אחד בלי חבילה מוחק את יתרת ההשלמות.',
+};
+
+function render() {
+  for (const b of document.querySelectorAll('.switch button')) b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+  grid.setAttribute('aria-labelledby', tab === 'pkg' ? 'tab-pkg' : 'tab-topup');
+  grid.innerHTML = (tab === 'pkg' ? PACKAGES.map(pkgCard) : TOPUPS.map(topupCard)).join('');
+  document.getElementById('lock').hidden = !(tab === 'topup' && !active && !pick.pkg);
+  document.getElementById('fine').textContent = FINE[tab];
+
+  const p = PACKAGES.find(x => x.id === pick.pkg), t = TOPUPS.find(x => x.id === pick.topup);
+  const parts = [];
+  if (p) parts.push(`<b>חבילת ${p.name}</b> · ${num(p.credits)} קרדיטים לחודש`);
+  if (t) parts.push(`<b>${t.name}</b> · ${num(t.credits)} קרדיטים`);
+  document.getElementById('sum-items').innerHTML = parts.join('&ensp;+&ensp;') + (p && !t ? '&ensp;<span>· אפשר להוסיף גם השלמה</span>' : '');
+  const total = (p?.ils || 0) + (t?.ils || 0);
+  document.getElementById('sum-total').textContent = total + ' ₪';
+  document.getElementById('summary').hidden = !total;
+}
+
+grid.addEventListener('click', e => {
+  const b = e.target.closest('[data-pick]'); if (!b) return;
+  const { pick: kind, id } = b.dataset;
+  pick[kind] = pick[kind] === id ? null : id;
+  if (kind === 'pkg' && !pick.pkg && !active) pick.topup = null;
+  render();
+});
+for (const b of document.querySelectorAll('.switch button')) b.addEventListener('click', () => { tab = b.dataset.tab; render(); });
+document.getElementById('pay').addEventListener('click', () => alert('בדמו: כאן עוברים לתשלום בחנות.'));
+
+// from the chat: extend → the top-ups tab (with an active package); buy / renew / package → packages
+const reason = q.get('reason');
+if (active && reason !== 'package' && reason) tab = 'topup';
+render();
+</script>
+</body>
+</html>

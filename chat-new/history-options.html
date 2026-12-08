@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אפשרויות להיסטוריה</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #212121; --ink-2: #626262; --ink-3: #8C8C8C; --line: #E5E5E5; --surface: #F5F5F5; --chipb: #DCC09F; --chipt: #864E0C; --acc: #9E6604; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px 16px 60px; background: #E9E9E9; font-family: 'Noto Sans Hebrew', system-ui, sans-serif; color: var(--ink); }
+h1 { margin: 0 0 4px; font-size: 18px; } .sub { margin: 0 0 20px; color: var(--ink-2); font-size: 13px; }
+.row { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start; }
+figure { margin: 0; } figcaption { margin: 0 0 8px; font-size: 14px; font-weight: 600; } figcaption small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-2); }
+.panel { width: 408px; height: 640px; background: var(--surface); border-radius: 8px; box-shadow: 0 -4px 18px rgba(0,0,0,.16); overflow: hidden; display: flex; flex-direction: column; }
+.head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 12px; border-bottom: 1px solid var(--line); }
+.head h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--acc); display: flex; align-items: center; gap: 4px; }
+.head .tools { display: flex; gap: 0; }
+svg { display: block; fill: none; stroke: #717171; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.head svg { width: 24px; height: 24px; } .head h2 svg { width: 20px; height: 20px; stroke: var(--acc); }
+.list { flex: 1; overflow: hidden; background: #fff; }
+.g { padding: 12px 16px 4px; font-size: 12px; color: var(--ink-2); }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; text-align: start; }
+.chipc { display: inline-flex; align-items: center; justify-content: center; height: 20px; min-width: 20px; padding: 0 6px; border: 1px solid var(--chipb); border-radius: 4px; color: var(--chipt); font-size: 11px; }
+.t { font-size: 14px; font-weight: 700; line-height: 17px; } .m { font-size: 13px; color: var(--ink-2); line-height: 16px; }
+.more { width: 24px; height: 24px; opacity: .0; } .more svg { width: 24px; height: 24px; }
+
+/* A — cards with a tile (the Figma-chat-list inspired one) */
+.A .list { padding: 4px 8px; }
+.A .it { display: flex; align-items: center; gap: 10px; padding: 8px 6px 8px 8px; border-radius: 8px; margin-bottom: 2px; }
+.A .it.cur { background: var(--surface); }
+.A .tile { position: relative; flex: none; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.A .tile svg { width: 20px; height: 20px; } .A .bd { position: absolute; inset-block-end: -5px; inset-inline-start: -5px; width: 12px; height: 12px; border-radius: 50%; background: #C08329; border: 1.5px solid #fff; box-sizing: content-box; }
+.A .tx { flex: 1; min-width: 0; } .A .m { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.A .g { padding: 12px 8px 6px; }
+/* B — flat rows with a chip */
+.B .it { display: flex; align-items: center; gap: 8px; padding: 8px 24px 8px 16px; min-height: 52px; border-bottom: 1px solid var(--line); }
+.B .it.cur { background: var(--surface); } .B .tx { flex: 1; min-width: 0; }
+/* C — minimal: one line, time at the end */
+.C .it { display: flex; align-items: baseline; gap: 12px; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+.C .it .t { flex: 1; min-width: 0; font-weight: 400; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.C .it.cur .t { font-weight: 700; }
+.C .tm { flex: none; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.C .dot { width: 6px; height: 6px; border-radius: 50%; background: #C08329; align-self: center; flex: none; }
+.C .dot.off { background: transparent; }
+/* D — rich cards: answer snippet + chips */
+.D .list { padding: 8px 12px; background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
+.D .g { background: none; padding: 6px 4px 0; }
+.D .it { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.D .it.cur { border-color: #C9C9C9; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.D .sn { font: 400 13px/18px 'Noto Sans Hebrew'; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.D .ft { display: flex; align-items: center; gap: 6px; } .D .ft .tm { margin-inline-start: auto; font-size: 11px; color: var(--ink-3); }
+.D .lv { font-size: 11px; color: var(--ink-2); background: var(--surface); border-radius: 4px; padding: 2px 6px; }
+</style>
+</head>
+<body>
+<h1>אפשרויות לעיצוב ההיסטוריה</h1>
+<p class="sub">כולן באותה רוחב של הצ'אט. תגידי איזו (או מה לקחת מכל אחת) ואבנה אותה בצ'אט האמיתי.</p>
+<div class="row" id="row"></div>
+<script>
+const SRCH = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="5.5"/><path d="M15.2 15.2L19 19"/></svg>';
+const PLUS = '<svg viewBox="0 0 24 24"><path d="M12 6.5V17.5M6.5 12H17.5"/></svg>';
+const CHEV = '<svg viewBox="0 0 20 20"><path d="M8 14.67L11.33 11.33L8 8"/></svg>';
+const BOOK = '<svg viewBox="0 0 24 24"><path d="M5 7C7.2 6 9.7 6 12 7.5C14.3 6 16.8 6 19 7V17.5C16.8 16.5 14.3 16.5 12 18C9.7 16.5 7.2 16.5 5 17.5V7Z"/><path d="M12 7.5V18"/></svg>';
+const DOTS = '<svg viewBox="0 0 24 24"><path d="M6 12H6.01M12 12H12.01M18 12H18.01"/></svg>';
+const DATA = [
+  ['היום', [['דרשה לשבע ברכות לאליהו ודבורה', 'מעמיק', '14:32', 11, true, 'בתשובה נעשה שימוש ב-11 ציטוטים מ-5 ספרים: שמות החתן והכלה כתפילה וברכה, אליהו הנביא ודבורה הנביאה.'], ['מהם המקורות לדין ביטול חמץ?', 'מהיר', '09:10', 6, false, 'המקור לביטול חמץ הוא בגמרא בפסחים ובדברי הרמב״ם בהלכות חמץ ומצה.']]],
+  ['אתמול', [['מה נאמר על מידת הענווה בספרי המוסר?', 'יסודי', '21:45', 14, false, 'ענווה נחשבת ליסוד כל המידות, ובמסילת ישרים מתוארת כמדרגה שמובילה לחסידות.'], ['פירוש הרמב״ן על פרשת בראשית', 'מעמיק', '16:02', 8, false, 'הרמב״ן מבאר את בריאת האדם כשיא הבריאה ומתייחס לדברי חז״ל.']]],
+  ['השבוע', [['המחלוקת בנושא הדלקת נרות חנוכה', 'מהיר', 'לפני 3 ימים', 5, false, 'בית שמאי ובית הלל נחלקו אם מדליקים מרובה והולך או מועט והולך.'], ['הלכות שבת בנוגע לחשמל', 'מעמיק', 'לפני 6 ימים', 9, false, 'ההלכה בשימוש במכשירי חשמל בשבת נידונה בפוסקים לפי סוגי המעגל.']]],
+];
+const frame = (cls, body) => '<div class="panel ' + cls + '"><div class="head"><h2>' + CHEV + 'היסטוריית שיחות</h2><div class="tools">' + SRCH + PLUS + '</div></div><div class="list">' + body + '</div></div>';
+const A = () => DATA.map(([g, items]) => '<div class="g">' + g + '</div>' + items.map(([t,,,,cur,s]) => '<div class="it' + (cur ? ' cur' : '') + '"><span class="tile">' + BOOK + '<i class="bd"></i></span><span class="tx"><div class="t">' + t + '</div><div class="m">' + s + '</div></span><button class="more">' + DOTS + '</button></div>').join('')).join('');
+const B = () => DATA.map(([g, items]) => '<div class="g">' + g + '</div>' + items.map(([t, lv, tm, n, cur]) => '<div class="it' + (cur ? ' cur' : '') + '"><span class="tx"><div class="t">' + t + '</div><div class="m">' + lv + ' · ' + tm + '</div></span><span class="chipc">' + n + '</span></div>').join('')).join('');
+const C = () => DATA.map(([g, items]) => '<div class="g">' + g + '</div>' + items.map(([t,, tm,, cur]) => '<div class="it"><span class="dot' + (cur ? '' : ' off') + '"></span><span class="t" style="' + (cur ? 'font-weight:700' : '') + '">' + t + '</span><span class="tm">' + tm + '</span></div>').join('')).join('');
+const D = () => DATA.map(([g, items]) => '<div class="g">' + g + '</div>' + items.map(([t, lv, tm, n, cur, s]) => '<div class="it' + (cur ? ' cur' : '') + '"><div class="t">' + t + '</div><div class="sn">' + s + '</div><div class="ft"><span class="chipc">' + n + '</span><span class="lv">' + lv + '</span><span class="tm">' + tm + '</span></div></div>').join('')).join('');
+const OPTS = [['A', 'כרטיסים עם ריבוע-אייקון', 'כמו רשימת הצ׳אטים שהראית — כותרת + תקציר התשובה', A], ['B', 'שורות שטוחות עם שבב', 'מה שיש עכשיו, כמו רשימת הספרים', B], ['C', 'מינימלי', 'שורה אחת לכל שיחה והזמן בצד — הכי נקי וצפוף', C], ['D', 'כרטיסים עשירים', 'כל שיחה בכרטיס לבן עם תקציר של התשובה, שבב ציטוטים ועומק', D]];
+document.getElementById('row').innerHTML = OPTS.map(([l, n, d, f]) => '<figure><figcaption>' + l + ' · ' + n + '<small>' + d + '</small></figcaption>' + frame(l, f()) + '</figure>').join('');
+</script>
+</body>
+</html>

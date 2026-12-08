@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>השוואה · הצ'אט שבנינו מול גרסת Claude</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #E9E4DC; font-family: 'Noto Sans Hebrew', system-ui, sans-serif; color: #1F1B16; display: flex; flex-direction: column; align-items: center; padding: 24px 16px 40px; gap: 20px; }
+  h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  .cols { display: flex; gap: 40px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  figcaption { font-size: 14px; font-weight: 600; }
+  figcaption small { display: block; font-weight: 400; color: #6c655b; font-size: 12px; text-align: center; margin-top: 2px; }
+  iframe { width: 408px; height: 740px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(60,40,10,.06), 0 8px 24px -8px rgba(60,40,10,.18); }
+</style>
+</head>
+<body>
+  <h1>שיחה עם הספרים — שתי גרסאות זו לצד זו</h1>
+  <div class="cols">
+    <figure>
+      <iframe src="index.html?embed=1" title="הצ'אט שבנינו יחד"></iframe>
+      <figcaption>מה שבנינו ביחד<small>לפי הפיגמה שלך</small></figcaption>
+    </figure>
+    <figure>
+      <iframe src="claude-version.html" title="גרסת Claude"></iframe>
+      <figcaption>גרסת Claude<small>נבנתה מאפס, באותם נתונים</small></figcaption>
+    </figure>
+    <figure>
+      <iframe src="claude-version-c.html" title="אפשרות ג׳"></iframe>
+      <figcaption>אפשרות ג׳<small>חדר קריאה בלילה: מדף ספרים והערות שוליים</small></figcaption>
+    </figure>
+  </div>
+</body>
+</html>

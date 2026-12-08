@@ -1,0 +1,13 @@
+/* calendar and yahrzeit panel inside the app (iframe): no backdrop, the panel fills the frame */
+.stage > img.backdrop{display:none}
+.stage{background:#fff}
+.panel{left:0!important;width:100%!important;height:100%!important;transform:none!important;box-shadow:none}
+
+/* thin scrollbars everywhere: 4px, soft gray thumb, no track, no arrow buttons */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#cfcfcf;border-radius:2px}
+::-webkit-scrollbar-thumb:hover{background:#a8a8a8}
+::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#cfcfcf transparent}}

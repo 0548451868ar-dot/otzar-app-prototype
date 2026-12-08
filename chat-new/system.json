@@ -1,0 +1,204 @@
+{
+  "_about": "The design system the chat is measured against. Source: Figma file pogram-vr-25 (variables + text styles), plus the few values that exist only in code (marked 'code'). Anything the audit finds outside these lists is a deviation to decide on.",
+  "colors": {
+    "#FFFFFF": "base/white",
+    "#000000": "base/black",
+    "#F5F5F5": "gray/50",
+    "#E9E9E9": "gray/100",
+    "#E5E5E5": "gray/200",
+    "#D4D4D4": "gray/300",
+    "#AAAAAA": "gray/400",
+    "#979797": "gray/500",
+    "#717171": "gray/600",
+    "#626262": "gray/700",
+    "#3D3D3D": "gray/800",
+    "#212121": "gray/900",
+    "#F4E5CD": "orange/100",
+    "#E8CC9B": "orange/200",
+    "#DDB269": "orange/300",
+    "#D19937": "orange/400",
+    "#C67F05": "orange/500",
+    "#9E6604": "orange/600",
+    "#774C03": "orange/700",
+    "#4F3302": "orange/800",
+    "#281901": "orange/900",
+    "#F9F3EE": "cream/100",
+    "#F3EADF": "cream/200"
+  },
+  "spacing": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    16,
+    20,
+    24,
+    32
+  ],
+  "radii": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    16
+  ],
+  "type": [
+    [
+      "Noto Sans Hebrew",
+      700,
+      16,
+      20,
+      "UI/Title/L"
+    ],
+    [
+      "Noto Sans Hebrew",
+      700,
+      14,
+      18,
+      "UI/Title/M"
+    ],
+    [
+      "Noto Sans Hebrew",
+      400,
+      13,
+      16,
+      "UI/Body/M"
+    ],
+    [
+      "Noto Sans Hebrew",
+      500,
+      13,
+      16,
+      "UI/Body/M-Medium"
+    ],
+    [
+      "Noto Sans Hebrew",
+      600,
+      12,
+      16,
+      "UI/Label/M"
+    ],
+    [
+      "Noto Sans Hebrew",
+      400,
+      12,
+      16,
+      "UI/Body/S"
+    ],
+    [
+      "Noto Sans Hebrew",
+      400,
+      11,
+      14,
+      "UI/Caption"
+    ],
+    [
+      "Noto Sans Hebrew",
+      600,
+      11,
+      14,
+      "UI/Caption-Strong"
+    ],
+    [
+      "Noto Sans Hebrew",
+      400,
+      10,
+      12,
+      "UI/Micro"
+    ],
+    [
+      "Frank Ruhl Libre",
+      700,
+      20,
+      28,
+      "Answer/Title"
+    ],
+    [
+      "Frank Ruhl Libre",
+      700,
+      17,
+      24,
+      "Answer/Heading"
+    ],
+    [
+      "Frank Ruhl Libre",
+      400,
+      16,
+      24,
+      "Answer/Body"
+    ],
+    [
+      "Frank Ruhl Libre",
+      700,
+      16,
+      24,
+      "Answer/Body-Strong"
+    ],
+    [
+      "Frank Ruhl Libre",
+      600,
+      16,
+      24,
+      "Answer/Quote"
+    ],
+    [
+      "Noto Sans Hebrew",
+      400,
+      11,
+      8,
+      "Tab — Figma text-box-trim (approved exception)"
+    ],
+    [
+      "Noto Sans Hebrew",
+      400,
+      12,
+      12,
+      "Alef icon S (approved exception)"
+    ],
+    [
+      "Noto Sans Hebrew",
+      400,
+      16,
+      16,
+      "Alef icon M (approved exception)"
+    ],
+    [
+      "Noto Sans Hebrew",
+      400,
+      20,
+      20,
+      "Alef icon L (approved exception)"
+    ]
+  ],
+  "shadows": [
+    "rgba(0, 0, 0, 0.12) 0px 1px 1px 0px",
+    "rgba(0, 0, 0, 0.12) 0px 4px 16px 0px",
+    "rgba(0, 0, 0, 0.16) 0px -4px 18px 0px"
+  ],
+  "iconSizes": [
+    12,
+    16,
+    18,
+    20,
+    24
+  ],
+  "iconStroke": [
+    1
+  ],
+  "transitionSeconds": [
+    0.15,
+    0.3
+  ],
+  "shadowTokens": {
+    "shadow-raised": "0 1px 1px rgba(0,0,0,.12)",
+    "shadow-menu": "0 4px 16px rgba(0,0,0,.12)",
+    "shadow-panel": "0 -4px 18px rgba(0,0,0,.16)"
+  },
+  "shadowIgnore": [
+    ".chat-fab"
+  ]
+}

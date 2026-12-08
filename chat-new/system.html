@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>גיליון המערכת · הצ'אט</title>
+<link rel="stylesheet" href="tokens.css">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;600;700&family=Noto+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 24px 80px; background: #fff; font-family: var(--font-ui); color: var(--text-primary); max-width: 1100px; margin-inline: auto; }
+  h1 { font: 700 20px/28px var(--font-ui); margin: 0 0 4px; } .sub { color: var(--text-secondary); font: 400 13px/18px var(--font-ui); margin: 0 0 28px; }
+  h2 { font: 700 14px/18px var(--font-ui); margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border-default); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .sw { border: 1px solid var(--border-default); border-radius: 8px; overflow: hidden; font: 400 12px/16px var(--font-ui); }
+  .sw i { display: block; height: 44px; border-bottom: 1px solid var(--border-default); }
+  .sw div { padding: 6px 8px; } .sw b { display: block; font-weight: 600; } .sw span { color: var(--text-secondary); direction: ltr; unicode-bidi: plaintext; }
+  .sw.flag { border-color: #DCC09F; background: #FBF6EE; } .sw.flag b::after { content: ' · בקוד בלבד'; color: #9E6604; font-weight: 400; }
+  table { width: 100%; border-collapse: collapse; font: 400 13px/16px var(--font-ui); } td, th { padding: 8px 6px; border-bottom: 1px solid var(--border-default); text-align: start; vertical-align: middle; } th { font-weight: 600; color: var(--text-secondary); font-size: 12px; }
+  .spec { color: var(--text-secondary); direction: ltr; unicode-bidi: plaintext; font-size: 12px; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; }
+  .box { background: var(--bg-surface); border: 1px solid var(--border-default); display: grid; place-items: center; font: 400 11px/14px var(--font-ui); color: var(--text-secondary); }
+  .sh { width: 110px; height: 64px; background: #fff; border-radius: 8px; display: grid; place-items: center; font: 400 11px/14px var(--font-ui); color: var(--text-secondary); }
+  .ic { display: inline-grid; place-items: center; gap: 6px; font: 400 11px/14px var(--font-ui); color: var(--text-secondary); }
+  .ic svg { fill: none; stroke: #717171; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<h1>גיליון המערכת — הצ'אט</h1>
+<p class="sub">כל מה שמותר בצ'אט. ערך שלא מופיע כאן נחשב חריגה (<code>?audit=1</code> בודק את זה אוטומטית). נוצר מ-<code>system.json</code>, שמגיע מהקובץ pogram-vr-25 ב-Figma.</p>
+<h2>צבעים</h2><div class="swatches" id="colors"></div>
+<h2>טיפוגרפיה</h2><table id="type"><tr><th>סגנון</th><th>דוגמה</th><th>מפרט</th></tr></table>
+<h2>ריווח</h2><div class="row" id="spacing"></div>
+<h2>עיגול פינות</h2><div class="row" id="radii"></div>
+<h2>צללים (הצעה — אין סגנונות אפקט ב-Figma)</h2><div class="row" id="shadows"></div>
+<h2>אייקונים</h2><div class="row" id="icons"></div>
+<h2>תנועה</h2><p class="spec">מעבר רגיל 0.15s · כניסות 0.3s (עקומה רכה) · אנימציית התשובה ~0.55s עם מרווח של 70ms בין חלקים</p>
+<script type="module">
+const sys = await (await fetch('system.json')).json();
+const $ = s => document.querySelector(s);
+const FLAG = { '#C08329': 'chat-accent — כפתורי פעולה, אווטאר, מתג פעיל' };
+$('#colors').innerHTML = Object.entries(sys.colors).map(([hex, name]) => `<div class="sw"><i style="background:${hex}"></i><div><b>${name}</b><span>${hex}</span></div></div>`).join('');
+const trow = t => `<tr><td>${t[4]}</td><td style="font:${t[1]} ${t[2]}px/${t[3]}px '${t[0]}'">${t[0].startsWith('Frank') ? 'דרשה לשבע ברכות' : 'מחפש בספרים שנבחרו'}</td><td class="spec">${t[0]} · ${t[1]} · ${t[2]}/${t[3]}</td></tr>`;
+$('#type').insertAdjacentHTML('beforeend', sys.type.map(trow).join(''));
+$('#spacing').innerHTML = sys.spacing.filter(n => n).map(n => `<div class="ic"><div class="box" style="width:${n}px;height:24px;background:#F4E5CD;border-color:#DCC09F"></div>${n}</div>`).join('');
+$('#radii').innerHTML = [...sys.radii.filter(r => r), 999].map(r => `<div class="ic"><div class="box" style="width:56px;height:40px;border-radius:${r}px"></div>${r === 999 ? 'full' : r}</div>`).join('');
+$('#shadows').innerHTML = sys.shadows.map((s, i) => `<div class="ic"><div class="sh" style="box-shadow:${s}">${['הגבהה קלה', 'תפריט / חלונית', 'פאנל'][i]}</div><span class="spec">${s}</span></div>`).join('');
+$('#icons').innerHTML = sys.iconSizes.map(n => `<div class="ic"><svg width="${n}" height="${n}" viewBox="0 0 24 24"><path d="M18 12H6M10.5 7.5L6 12L10.5 16.5"/></svg>${n}px</div>`).join('') + '<div class="ic"><span class="spec">קו 1px · צבע #717171 (hover #000) · כפתור 24×24 · פינה 4</span></div>';
+</script>
+</body>
+</html>

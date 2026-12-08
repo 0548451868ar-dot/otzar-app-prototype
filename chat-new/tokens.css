@@ -1,0 +1,94 @@
+/* Design tokens — mirrored from Figma file pogram-vr-25 (x9Hz662r1y0e3h5BpTOE1Z).
+   Collections: Color (mode לבן only for now) and Dimension. */
+
+/* FB Adama Book (licensed). The body text is the LIGHT cut (it also stands in for 400), bold is 700. There is no 600, so 600 (quotes, mentions) shows the bold. */
+@font-face { font-family: "FB Adama"; src: url("fonts/FbAdamaBook-Light.otf") format("opentype"); font-weight: 300 400; font-display: swap; }
+@font-face { font-family: "FB Adama"; src: url("fonts/FbAdamaBook-Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
+
+:root {
+  --bg-page: #FFFFFF;
+  --bg-surface: #F8F4EE;
+  --bg-raised: #FFFFFF;
+  --bg-hover: #EFE7DB;
+  --bg-selected: #F4E5CD;
+  --bg-accent: #9E6604;
+  --text-primary: #221503;
+  --text-secondary: #554836;
+  --text-disabled: #A99E8F;
+  --text-accent: #9E6604;
+  --text-chip: #774C03;
+  --text-on-accent: #FFFFFF;
+  --icon-primary: #221503;
+  --icon-secondary: #554836;
+  --icon-selected: #9E6604;
+  --icon-danger: #D32F2F;                 /* red: delete (the guidelines trash). Not in Figma yet — added by request */
+  --icon-on-accent: #FFFFFF;
+  --border-default: #EAE2D6;
+  --border-strong: #DDD2C1;
+  --border-accent: #E8CC9B;
+  --border-accent-strong: #DDB269; /* orange/300 */
+}
+
+:root {
+  --spacing-0: 0px;
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-6: 6px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-16: 16px;
+  --radius-full: 999px;
+
+  --font-ui: "Noto Sans Hebrew", sans-serif;
+  --font-answer: "FB Adama", "Frank Ruhl Libre", serif; /* the answer text; Frank Ruhl Libre is the fallback when the FB Adama files are not there */
+}
+
+/* Text styles — UI/* (Noto Sans Hebrew) and Answer/* (FB Adama Book; Frank Ruhl Libre as the fallback) */
+.ui-title-m      { font: 700 14px/18px var(--font-ui); }
+.ui-body-m       { font: 400 13px/16px var(--font-ui); }
+.ui-body-s       { font: 400 12px/16px var(--font-ui); }
+.ui-label-m      { font: 600 12px/16px var(--font-ui); }
+.ui-caption      { font: 400 11px/14px var(--font-ui); }
+.ui-caption-strong { font: 600 11px/14px var(--font-ui); }
+
+.answer-title    { font: 700 28px/36px var(--font-answer); }
+.answer-heading  { font: 700 22px/28px var(--font-answer); }
+.answer-heading3 { font: 700 16px/22px var(--font-answer); }
+.answer-lead     { font: 700 20px/26px var(--font-answer); }
+.answer-body     { font: 400 16px/22px var(--font-answer); }
+.answer-strong   { font: 700 16px/22px var(--font-answer); }
+.answer-quote    { font: 600 16px/22px var(--font-answer); }
+
+/* Chat language — one set of rules for the whole panel
+   orange: one fill for actions, its darker shade for accent text, one tint for "from this source"
+   gray:   chips (cite badge, page numbers), one icon gray — except the book counter, which stays orange-outlined
+   radius: 4 for small things (chips, buttons, toggles), 8 for every card / frame */
+:root {
+  --bg-tab: #A7610F;                      /* the chat tab in the program's side rail (Figma: color/primative/orange/500) */
+  --chat-accent: #9E6604;                 /* orange/600 — save, send, avatar, switch, edit frame (decided: snapped to the scale) */
+  --chat-accent-text: var(--text-accent); /* panel title (darker, readable as text) */
+  --chat-tint: color-mix(in srgb, var(--bg-selected) 70%, transparent); /* cited-text highlight */
+  --chip-bg: var(--bg-hover);
+  --chip-text: var(--text-secondary);
+  --icon-quiet: #554836;
+  --radius-s: var(--radius-4);
+  --radius-l: var(--radius-8);
+}
+
+/* Elevation + motion (design-system audit: decided) */
+:root {
+  --shadow-raised: 0 1px 1px rgba(0, 0, 0, 0.12);   /* toggles, knobs, raised chips */
+  --shadow-menu: 0 4px 16px rgba(0, 0, 0, 0.12);    /* menus, hover card, floating button */
+  --shadow-panel: 0 -4px 18px rgba(0, 0, 0, 0.16);  /* the chat panel */
+  --motion-fast: 0.15s;                              /* hover, press, focus */
+  --motion-enter: 0.3s;                              /* things that appear: tabs, the chat itself */
+}

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לוח שנה יומי · פרוטוטייפ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ======================================================================
+   מקור: פיגמה pogram-vr-25 · צומת 645:33751 ("לוח שנה יומי · v3 בהיר")
+   כל המידות, הצבעים והטיפוגרפיה כאן נלקחו מהצומת. הנתונים (תאריך, דף יומי,
+   פרשה, יורצייטים, ביוגרפיות, זמני היום) נלקחו מהאתר החי dev457281.otzar.org
+   ====================================================================== */
+:root{
+  /* Color tokens (מצב "לבן") */
+  --bg-raised:#ffffff;       /* bg/raised */
+  --bg-surface:#f5f5f5;      /* bg/surface */
+  --border:#e5e5e5;          /* border/default */
+  --border-accent:#e8cc9b;   /* border/accent */
+  --text-primary:#212121;    /* text/primary */
+  --text-secondary:#626262;  /* text/secondary */
+  --text-accent:#9e6604;     /* text/accent */
+  --stroke-color:#e0e0e0;    /* Stroke_Color (כרטיס זמני היום) */
+  --gold:#c67f05;            /* orange/500 */
+  --cite-bg:#f4e5cd;
+  --cite-bg-hover:#efdcb8;   /* hover של תג המקור */
+  --icon-primary:#000000;    /* icon/primary */         /* bg/selected */
+  --name:#000000;            /* שם היורצייט (צבע גולמי בצומת) */
+  --panel-h:827px;
+  --zm-h:0px;
+}
+*{box-sizing:border-box}
+html,body{margin:0; height:100%}
+body{
+  font-family:"Noto Sans Hebrew","Segoe UI",Arial,sans-serif;
+  background:#d9d9d9; color:var(--text-primary); overflow:hidden;
+}
+button{font:inherit; color:inherit}
+/* ---------- רקע: צילום אוצר החכמה האמיתי, ממלא את כל המסך ---------- */
+.stage{position:fixed; inset:0; overflow:hidden}
+.stage > img.backdrop{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:left top; display:block; user-select:none; pointer-events:none}
+/* ---------- החלונית (323 x 827 בפיגמה): גובה = גובה המסך ---------- */
+/* --k = יחס ההגדלה של צילום הרקע (cover על 1440x900). החלונית מוגדלת באותו יחס,
+   כדי שגודל הטקסט בה יהיה זהה לגודל הטקסט באפליקציה שבצילום, בכל גודל מסך. */
+.panel{
+  position:absolute; top:0; left:calc(10px * var(--k,1)); width:323px; height:calc(100vh / var(--k,1));
+  transform:scale(var(--k,1)); transform-origin:0 0;
+  background:#fff; overflow:hidden;
+  box-shadow:0 4px 32px rgba(0,0,0,.23);       /* DROP_SHADOW 0,4 b32 @0.23 */
+}
+/* מסך צר מהחלונית + השוליים: החלונית ממלאת את כל הרוחב (הנחה שלי, לא מוגדר בפיגמה) */
+@media (max-width:343px){ .panel{left:0; width:100%} }
+.scroll{height:100%; overflow-y:auto}   /* פס הגלילה מופיע רק כשיש מה לגלול */
+.scroll::-webkit-scrollbar{width:6px}
+.scroll::-webkit-scrollbar-track{background:transparent; margin-bottom:var(--zm-h)}   /* הפס מסתיים מעל כרטיס זמני היום */
+.scroll::-webkit-scrollbar-thumb{background:transparent; border-radius:3px; transition:background-color .2s}
+.scroll:hover::-webkit-scrollbar-thumb,.scroll.scrolling::-webkit-scrollbar-thumb{background:rgba(0,0,0,.22)}
+.stack{padding-top:16px; padding-bottom:calc(var(--zm-h) + 16px); display:flex; flex-direction:column; gap:16px}
+/* Header: 323x68 · pad 0 16 · Top bar 20 + Header row 48 (pad 4,4,8,4) */
+.header{padding:0 16px; height:68px}
+.header .topbar{height:20px}
+.header .row{height:48px; padding:4px 4px 8px 4px; display:flex; align-items:center; justify-content:space-between}
+.header .date{display:flex; flex-direction:column; gap:2px; text-align:right}
+.header .hebdate{font-size:16px; line-height:20px; font-weight:700; color:var(--text-primary)}   /* UI/Title/L */
+.header .weekday{font-size:12px; line-height:16px; font-weight:400; color:var(--text-secondary)}  /* UI/Caption */
+.header .cal{display:flex; width:24px; height:24px}
+/* Today Cards Row: pad 0 16 · group gap 8 · כרטיס 141.5x78 */
+.today{padding:0 16px; display:flex; gap:8px}
+.today-card{
+  flex:1; min-height:0; padding:8px; display:flex; flex-direction:column; align-items:flex-start; gap:2px;
+  background:var(--bg-raised); border:1px solid var(--border); border-radius:8px; text-align:right;
+}
+.today-card .txt{display:flex; flex-direction:column; gap:2px; align-items:flex-start}
+.today-card .label{font-size:12px; line-height:16px; font-weight:400; color:var(--text-secondary)}
+.today-card .value{font-size:13px; line-height:16px; font-weight:700; color:var(--gold)}
+/* תג מספר ספרים: 20h · pad 2 6 · gap 2 · stroke accent · radius 4 */
+.pill{display:inline-flex; align-items:center; justify-content:center; gap:2px; height:20px; padding:2px 6px; border:1px solid var(--border-accent); border-radius:4px; color:var(--text-accent); background:transparent; white-space:nowrap; overflow:hidden}
+.pill .lbl{font-size:11px; line-height:14px; font-weight:600}   /* UI/Caption-Strong */
+.pill .num{font-size:10px; line-height:14px; font-weight:600}
+.pill-book{width:11px; height:12px; flex:none; fill:none; stroke:currentColor; stroke-width:1; stroke-linecap:round; stroke-linejoin:round}
+.pill-book path{vector-effect:non-scaling-stroke}
+.pill-arrow path{vector-effect:non-scaling-stroke}
+/* ריחוף על תג הספרים: כמו ב"למקור". שכבת חץ ↗ עם דהייה אל התוכן עולה מעל קצה ההתחלה (מימין), והתג לא משנה גודל ולא דוחף כלום, אז אין קפיצה */
+.pill[data-tip]{position:relative}
+.pill-open{position:absolute; inset-block:0; inset-inline-start:0; width:26px; display:none; align-items:center; justify-content:flex-start; padding-inline-start:5px; border-radius:0 3px 3px 0; background:linear-gradient(to left, #fff 55%, rgba(255,255,255,0)); pointer-events:none}
+.pill[data-tip]:hover .pill-open{display:flex}
+.pill-arrow{display:block; width:10px; height:10px; fill:none; stroke:var(--text-accent); stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round}
+/* תג מספר הספרים בשורות היורצייטים: מספר גדול יותר, והריבוע גדל איתו */
+/* תג מספר הספרים לפי הצומת Books Count Pill (701:35044): גובה 24, ריווח 2/8, רווח 4 */
+.yz-row .pill,.today-card .pill{height:24px; padding:2px 8px; gap:4px}
+.yz-row .pill{grid-column:2; grid-row:1; align-self:start; margin:0; background:#fff}   /* לבן גם כשהשורה אפורה בריחוף: כך ברור שהתג פעולה נפרדת (פותח את הספרים) */   /* מיושר למעלה, באמצע שורת השם */
+.yz-row:last-child{border-bottom:0}   /* בלי מסגרת כפולה בשורה האחרונה: המכולה כבר מסגרת אותה */
+.yz-row .pill .num,.today-card .pill .num{font-size:12px; line-height:18px; font-weight:600}
+.pill[data-tip]{cursor:pointer}
+/* תחילת תיאור מתחת לשם (רמז שאפשר לפתוח): שורה אחת קטועה, בפונט התיאור, אפור. נעלמת כשהשורה פתוחה */
+.yz-text{display:contents}   /* השם והשורה שמתחתיו משתתפים בגריד של ראש השורה */
+.yz-text .yz-name{grid-column:1; grid-row:1; margin-top:3px}   /* מרכז שורת השם = מרכז התג (התג 24, השם 18) */
+.yz-sub{grid-column:1 / -1; grid-row:2}
+.yz-text .yz-name{flex:none}
+.yz-sub{display:flex; align-items:center; gap:6px; font-size:12px; line-height:16px; font-weight:400; color:var(--text-secondary); white-space:nowrap; overflow:hidden}
+.yz-sub .dot{width:3px; height:3px; border-radius:50%; background:var(--gold); flex:none}
+/* דהייה בסוף הדור במקום "…": רמז שיש עוד מידע (נעלמת כשהשורה פתוחה) */
+/* דהייה כלפי מטה (במקום לצד): השורה מתעמעמת מלמעלה למטה, כרמז שיש עוד תוכן מתחת; בריחוף חזקה יותר, נעלמת כשהשורה פתוחה */
+/* הצצה לתחילת התיאור: שורה חתוכה (רק החלק העליון של האותיות) שדוהה כלפי מטה, כרמז שיש עוד תוכן; נעלמת כשהשורה פתוחה */
+.yz-peek{grid-column:1 / -1; grid-row:3; height:10px; margin-top:2px; overflow:hidden; white-space:nowrap; font-family:"Fb AdamaBook","Noto Sans Hebrew","Segoe UI",Arial,sans-serif; font-weight:300; font-size:15px; line-height:120%; color:var(--text-primary); }   /* same typography as .bio, so closed and open look the same */
+/* opening without any jump: the body always overlaps the last 20px of the head (peek line + padding), so the full text starts exactly where the peek line is, and the two just cross-fade in place. Nothing below moves except by the body growing. */
+.yz-body{margin-top:-20px; padding-bottom:20px}
+.yz-peek{transition:opacity .35s ease}
+.bio{opacity:0;transition:opacity .35s ease}
+.yz-row.open .bio{opacity:1}
+.yz-row.open .yz-peek{opacity:0}   /* folds away together with the body opening, so nothing jumps */
+/* בפתיחה: אחרי השנה והדור מתווספים גיל ו"נולד" (במקום שורת המידע שהוסרה מהתיאור); השורה יכולה לגלוש לשתיים */
+.yz-age,.yz-age-dot{display:none}
+.yz-row.open .yz-age{display:inline; white-space:nowrap}   /* גיל ו"נולד" באותה שורה עם השנה והדור */
+.yz-row.open .yz-age-dot{display:block}
+.yz-row.open .yz-sub{flex-wrap:wrap; row-gap:0; white-space:normal}
+/* ריחוף על שורה: רקע עדין בלבד (השם נשאר שחור) */
+.yz-row:hover{background:transparent}   /* כל השורה (גם התיאור הפתוח), לא רק הראש */
+/* חץ הרחבה בקצה ההתחלה של שורת יורצייט: מסתובב כשהשורה פתוחה */
+.yz-chev{flex:none; width:12px; height:12px; fill:none; stroke:var(--text-secondary); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s}
+.yz-row.open .yz-chev{transform:rotate(180deg)}
+/* הסבר בריחוף על תג הספרים */
+.tip{position:fixed; z-index:20; max-width:220px; padding:4px 8px; border-radius:4px; background:#212121; color:#fff; font-size:12px; line-height:16px; white-space:nowrap; pointer-events:none; opacity:0}
+.tip.show{opacity:1}
+/* כותרת סעיף: UI/Label/M */
+.section{padding:0 16px; display:flex; flex-direction:column; gap:8px}
+.section-title{font-size:13px; line-height:16px; font-weight:700; color:var(--text-primary); text-align:right; margin:0; height:16px; display:flex; align-items:center}
+/* ענייני דיומא (כרטיס state=closed): pad 8 12 8 8 · radius 8 */
+.diyoma[hidden]{display:none}
+.diyoma-list{display:flex; flex-direction:column; gap:8px}
+.diyoma-card{padding:8px 12px 8px 8px; background:var(--bg-raised); border:1px solid var(--border); border-radius:8px}
+.diyoma-head{display:flex; align-items:center; gap:8px; height:20px}
+.diyoma-head .title{flex:1; font-size:14px; line-height:18px; font-weight:700; color:var(--text-primary); text-align:right}
+.diyoma-head .cnt{width:20px; height:20px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border-accent); border-radius:4px; font-size:11px; line-height:14px; color:var(--text-accent); font-weight:400}
+/* יורצייטים: מכולה עם מסגרת 1px · radius 8 */
+.yz-list{border:1px solid var(--border); border-radius:8px; overflow:hidden}
+.yz-row{background:var(--bg-raised); border-bottom:1px solid var(--border)}
+.yz-head{width:100%; display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:8px; row-gap:0; align-items:start; min-height:36px; padding:8px; background:none; border:0; text-align:right; cursor:pointer}
+.yz-head:focus-visible{outline:2px solid var(--border-accent); outline-offset:-2px}
+.yz-name{flex:1; min-width:0; font-size:13px; line-height:18px; font-weight:600; color:var(--name); text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.yz-row.open .yz-head{height:auto; min-height:36px}
+.yz-row.open .yz-name{white-space:normal; overflow:visible}
+.yz-body{display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s cubic-bezier(.22,.61,.36,1)}
+.yz-row.open .yz-body{grid-template-rows:1fr}
+.yz-body-inner{overflow:hidden; min-height:0}
+.yz-detail{padding:2px 8px 8px; display:flex; flex-direction:column; align-items:flex-start; gap:2px}
+/* פונט הביוגרפיה בצומת: Fb AdamaBook (פונט ביט, ברישיון) */
+@font-face{font-family:"Fb AdamaBook"; font-weight:300; font-style:normal; font-display:swap; src:url("fonts/adamabooklightwebfont.ttf") format("truetype")}
+@font-face{font-family:"Fb AdamaBook"; font-weight:400; font-style:normal; font-display:swap; src:url("fonts/adamabookregularwebfont.ttf") format("truetype")}
+@font-face{font-family:"Fb AdamaBook"; font-weight:700; font-style:normal; font-display:swap; src:url("fonts/adamabookboldwebfont.ttf") format("truetype")}
+.bio{font-family:"Fb AdamaBook","Noto Sans Hebrew","Segoe UI",Arial,sans-serif; font-size:15px; line-height:120%; font-weight:300; color:var(--text-primary); text-align:right; width:100%}
+.bio p{margin:0 0 6px}
+.bio p:last-child{margin-bottom:0}
+/* תג "למקור": Answer/Cite badge · Noto Sans Hebrew SemiBold 11/14 · h15 · pad 0 6 · radius 4 · bg/selected (פיגמה 657:34419) */
+.nb{white-space:nowrap}
+.cite{position:relative; display:inline-flex; align-items:center; height:15px; padding:0 6px; border-radius:4px; background:var(--cite-bg); color:var(--text-accent); font-family:"Noto Sans Hebrew","Segoe UI",Arial,sans-serif; font-size:11px; line-height:14px; font-weight:600; vertical-align:baseline; margin-inline-start:4px; cursor:pointer; outline:0}
+/* hover (כמו תג המקור בצ'אט ה-AI): הרקע מתכהה, הטקסט כמעט שחור, וחץ שחור 1px מופיע מיד בקצה ההתחלה (מימין) על דהייה אל הטקסט. בלי אנימציה. */
+.cite:hover,.cite:focus-visible{background:var(--cite-bg-hover); color:var(--text-accent)}
+.cite-open{position:absolute; inset-block:0; left:0; right:auto; width:22px; display:none; align-items:center; justify-content:flex-start; direction:ltr; padding-left:4px; border-radius:4px 0 0 4px; background:linear-gradient(to right, var(--cite-bg-hover) 55%, rgba(239,220,184,0)); pointer-events:none}   /* אתר חיצוני: חץ ↖ בצד שמאל */
+.cite:hover .cite-open,.cite:focus-visible .cite-open{display:flex}
+.cite-open svg{width:8px; height:8px; fill:none; stroke:var(--text-accent); stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round}
+.cite-open svg path{vector-effect:non-scaling-stroke}
+/* Zmanim Section Wrapper: pad 12 16 16 16 · gap 16 · fill bg/surface · stroke top */
+.zm::before{content:""; position:absolute; inset-inline:0; bottom:100%; height:28px; background:linear-gradient(to top,#fff,rgba(255,255,255,0)); pointer-events:none; opacity:0; transition:opacity .15s}   /* דהייה מעל כרטיס זמני היום כשיש עוד תוכן לגלול */
+.zm.more::before{opacity:1}
+.zm{position:absolute; inset-inline:0; bottom:0; padding:12px 16px 16px; background:var(--bg-surface); border-top:1px solid var(--border); display:flex; flex-direction:column; gap:16px}
+.zm-head{display:flex; align-items:center; justify-content:space-between; width:100%; height:16px; padding:0; cursor:pointer}
+.zm-toggle{display:flex; align-items:center; background:none; border:0; padding:0; cursor:pointer}
+.zm-head .right{display:flex; align-items:center; gap:8px}
+.zm-title{font-size:13px; line-height:16px; font-weight:700; color:var(--text-primary)}   /* כמו .section-title ("ימי פטירת מחברים") */
+.zm-city{display:inline-flex; align-items:center; gap:4px; font:inherit; font-size:13px; line-height:16px; font-weight:400; color:var(--text-primary); background:none; border:0; padding:0; cursor:pointer}   /* בלי מסגרת ורקע: הסימון שזה dropdown הוא חיצי למעלה/למטה */
+.zm-city-caret{position:relative; top:1px; width:9px; height:5.14px; flex:none; fill:none; stroke:var(--text-secondary); stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; transition:transform .15s}   /* סגור: V רגיל (ישר) */
+.zm-city[aria-expanded="true"] .zm-city-caret{transform:rotate(180deg)}   /* פתוח: הפוך */
+.zm-city:hover .zm-city-caret,.zm-city[aria-expanded="true"] .zm-city-caret{stroke:var(--text-primary)}
+/* dropdown הערים (כמו באפליקציה): נפתח למעלה, רקע לבן, מסגרת, רדיוס 8, צל, גובה מרבי 260 עם גלילה */
+.zm-city-wrap{position:relative; display:inline-flex}
+.zm-menu{position:absolute; inset-inline-start:0; bottom:calc(100% + 8px); min-width:120px; max-height:260px; overflow-y:auto; padding:4px; background:#fff; border:1px solid var(--stroke-color); border-radius:8px; box-shadow:0 4px 16px rgba(0,0,0,.15); z-index:5; scrollbar-width:thin}
+.zm-menu[hidden]{display:none}
+.zm-opt{display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; text-align:right; padding:6px 10px; border:0; border-radius:4px; background:none; font:inherit; font-size:13px; line-height:18px; color:var(--text-primary); white-space:nowrap; cursor:pointer}
+.zm-opt:hover,.zm-opt:focus-visible{background:var(--bg-surface); outline:0}
+.zm-opt[aria-selected="true"]{background:#ececec; font-weight:700}
+.zm-opt .chk{width:10px; height:8px; flex:none; fill:none; stroke:var(--text-primary); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; visibility:hidden}
+.zm-opt[aria-selected="true"] .chk{visibility:visible}
+.zm-chev{width:9px; height:14.14px; flex:none; fill:none; stroke:var(--text-secondary); stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; transform:rotate(180deg); transition:transform .15s}   /* פתוח: החיצים פונים פנימה (כיווץ) */
+.zm.collapsed .zm-chev{transform:none}   /* מכווץ: החיצים פונים החוצה (פתיחה) */
+.zm.collapsed{gap:0}
+.zm-body{display:grid; grid-template-rows:1fr; transition:grid-template-rows .25s ease}
+.zm.collapsed .zm-body{grid-template-rows:0fr}
+.zm-body-inner{overflow:hidden; min-height:0}
+/* Hero: pad 12 · stroke Stroke_Color · radius 8 · grid 3 עמודות ברוחב 70, רווח 24 */
+.zm-hero{padding:0; display:flex; justify-content:flex-start}   /* בלי מלבן לבן ומסגרת: פחות ריבועים */
+/* זמני היום, גרסה ב': רגוע יותר. שעות 14/600 בכתום כהה (text/accent), תוויות 11/400, ריווח אנכי 12 */
+.zm-grid{display:grid; grid-template-columns:repeat(3,70px); gap:12px 24px}
+.zm-cell{display:flex; flex-direction:column; gap:2px; align-items:flex-start; text-align:right}
+.zm-cell .l{font-size:11px; line-height:13px; font-weight:400; color:var(--text-secondary); white-space:nowrap}
+.zm-cell .v{font-size:14px; line-height:18px; font-weight:600; color:var(--text-accent)}
+
+/* calmer look: fewer boxes. Book-count tags are plain text with an icon (a soft fill on hover), the top cards and the list lose their outlines. */
+.pill,.diyoma-head .cnt{border-color:transparent;background:transparent;padding-inline:0}
+.yz-row .pill,.today-card .pill{background:transparent;padding-inline:0}   /* no extra padding at rest: the number and icon stay aligned with the text */
+.pill[data-tip]:hover,.diyoma-head .cnt:hover{--hv:color-mix(in srgb,var(--text-accent) 12%,var(--bg-raised));background:var(--hv);box-shadow:0 0 0 2px var(--hv)}  /* the fill grows outward on hover, so the number stays aligned with the text */
+.pill[data-tip]:hover{overflow:visible}
+.pill[data-tip]:hover .pill-open{display:flex;inset-inline-start:-6px;inset-block:-2px;width:32px;padding-inline-start:5px;border-radius:0 6px 6px 0;background:linear-gradient(to left,var(--hv) 40%,color-mix(in srgb,var(--hv) 0%,rgb(255 255 255 / 0)))}  /* the arrow and its fade sit over the edge, partly outside the pill, so nothing needs padding at rest and the book icon still peeks out */
+</style>
+<link rel="stylesheet" href="embed.css">
+</head>
+<body>
+<div class="stage" id="stage">
+    <img class="backdrop" src="otzar-app-1440.png" alt="צילום מסך של אוצר החכמה" width="1440" height="900">
+    <div class="panel" id="panel">
+      <div class="scroll" id="scroll">
+        <div class="stack">
+          <div class="header">
+            <div class="topbar"></div>
+            <div class="row">
+              <div class="date">
+                <div class="hebdate" id="hebdate"></div>
+                <div class="weekday" id="weekday"></div>
+              </div>
+              <span class="cal" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c67f05" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6.5" width="14" height="13" rx="2.2"/><path d="M9 4.5v3M15 4.5v3M5 11h14"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="today" id="today"></div>
+          <section class="section diyoma" id="diyoma" hidden>
+            <h2 class="section-title">ענייני דיומא</h2>
+            <div class="yz-list" id="diyoma-list"></div>
+          </section>
+          <section class="section">
+            <h2 class="section-title" id="yz-title"></h2>
+            <div class="yz-list" id="yz-list"></div>
+          </section>
+        </div>
+      </div>
+      <aside class="zm collapsed" id="zm">
+        <div class="zm-head" id="zm-head">
+          <span class="right"><span class="zm-title">זמני היום</span>
+            <span class="zm-city-wrap" id="zm-city-wrap">
+              <button type="button" class="zm-city" id="zm-city" aria-haspopup="listbox" aria-expanded="false"><span id="zm-city-label">ירושלים</span><svg class="zm-city-caret" viewBox="0 0 7 4" aria-hidden="true"><path d="M1 .75 3.5 3.25 6 .75"/></svg></button>
+              <div class="zm-menu" id="zm-menu" role="listbox" hidden></div>
+            </span>
+          </span>
+          <button type="button" class="zm-toggle" id="zm-toggle" aria-expanded="false" aria-label="כווץ או הרחב את זמני היום"><svg class="zm-chev" viewBox="0 0 7 11" aria-hidden="true"><path d="M1 4 3.5 1.5 6 4M1 7 3.5 9.5 6 7"/></svg></button>
+        </div>
+        <div class="zm-body"><div class="zm-body-inner">
+          <div class="zm-hero"><div class="zm-grid" id="zm-grid"></div></div>
+        </div></div>
+      </aside>
+    </div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+/* ============ נתונים מהאתר החי (05.11.26, כ"ה בחשון התשפ"ז) ============ */
+const LIVE = {
+  hebDate: 'כ"ה בחשון התשפ"ז',
+  weekday: 'יום חמישי | 05.11.26',
+  parasha: { label:'פרשת שבוע', value:'חיי שרה', books:7591, what:'על פרשת השבוע' },
+  daf:     { label:'הדף היומי', value:'בכורות מ"ח', books:239, what:'על הדף היומי' },
+  yzTitle: 'ימי פטירת מחברים',
+  diyoma: [],   // באתר אין היום ענייני דיומא (בצומת: כרטיס עם כותרת + מספר)
+  zmanim: [
+    { l:'עלות השחר', v:'04:46' }, { l:'הנץ החמה', v:'05:59' }, { l:'סוף ק״ש מג״א', v:'07:54' },
+    { l:'סוף ק״ש גר״א', v:'08:40' }, { l:'חצות היום', v:'11:22' }, { l:'שקיעה', v:'16:46' },
+    { l:'שקיעה בגובה', v:'16:50' }, { l:'צאת הכוכבים', n:"18 דק' במעלות", v:'17:06' }
+  ],
+  niftarim: [
+    { name:'יפה, מרדכי גימפל בן דוב בר', books:22, death:'כ"ה חשון תרנ"ב גיל 71', period:'אחרונים ת"ר-ת"ש',
+      bio:`מגדולי רבני ליטא ומראשוני התומכים ברעיון יישוב ארץ ישראל, מגדולי ישיבת וולוז'ין. כיהן כרב ואב"ד רוז'ינוי כארבעים שנה, ופרסם מאמרים בעיתונות היהודית באירופה בעד העלייה לארץ. בשנת 1888 עלה לארץ ישראל, התיישב ביהוד וייסד בה ישיבה, ובסוף ימיו עבר לפתח תקווה ונקבר בבית העלמין סגולה. מחבר הספרים 'תכלת מרדכי' ו'הדרת מרדכי'. אביו, הרב דב בער יפה (ר' בער'ל טורצר), היה תלמידו של רבי חיים מוולוז'ין.` },
+    { name:'גרויבארט, יששכר דוב בן בנימין', books:1, death:'כ"ה חשון תרע"ד גיל 66 (נולד: תר"ז)', period:'אחרונים ת"ר-ת"ש',
+      bio:`רבי יששכר דוב (בריש) גרויבארט, הידוע גם בכתיב גרויברט/גראהבארט. נולד באייר תר"ז (מאי 1847) בפולין. כיהן כרבה של בנדין (בנדזין) שבפולין ונחשב לפוסק הלכה מפורסם בדורו. מחבר שו"ת 'דברי יששכר'. בנו הוא הרב יהודה לייב גרויברט, לימים רבה של טורונטו. נפטר בכ"ה בחשוון תרע"ד, 12 בדצמבר 1913, בגיל 66.` },
+    { name:'בלייח, חיים', books:3, death:'כ"ה חשון תר"פ גיל 86', period:'אחרונים ת"ר-ת"ש',
+      bio:`רבי חיים בלייח (תקצ"ג, 1833 - תר"פ, 1919), מגדולי רבני והפוסקים של אלג'יריה בעת החדשה. שימש אב בית הדין ורבה של תלמסאן שבאלג'יריה. עמד בקשרי הלכה עם רבני צפון אפריקה בני דורו, ובהם הרב יוסף משאש והרב דוד הכהן סקאלי. נפטר ב-18 בנובמבר 1919, כ"ה בחשון תר"פ, בגיל כ-86. ייתכן שיבוש בהעתקה מהמקור.)` },
+    { name:'רוקח, מרדכי בן יששכר דוב', books:2, death:'כ"ה חשון תש"י גיל כ-49', period:'אחרוני זמנינו',
+      bio:`רבי מרדכי רוקח (ה'תרס"א, 1901 – כ"ה בחשוון ה'תש"י, 17 בנובמבר 1949), היה הרב של בילגוריי שבפולין משנת ה'תרפ"ו (1926) עד פרוץ השואה ואביו של האדמו"ר הנוכחי מבעלז. נולד בעיר בעלז לרבי ישכר דב רוקח, האדמו"ר השלישי בשושלת חסידות בעלז, ולחיה דבורה נכדת רבי מרדכי גולדמן מזוויהל. בצעירותו למד מדי יום בחברותא עם אביו. נישא ל-שבע רבינוביץ בתו של רבי משה אהרן בן רבי דוד שלמה מקוברין (בן רבי נח נפתלי מקוברין בעל "אמרות טהורות", בן ישראל יעקב, בן האדמו"ר ר' משה מקוברין) ונולדו לו ממנה שני ילדים. בגיל 25 הוכתר לרב העיר בילגוריי. אחרי המלחמה עמד במסירות נפש לצד אחיו רבי אהרן רוקח לקימום החצר ומוסדות התורה.` },
+    { name:'לוי, ציון', books:1, death:'כ"ה חשון תשס"ט גיל כ-84 (נולד: תרפ"ה)', period:'אחרוני זמנינו',
+      bio:`ציון רחמים לוי (אלול תרפ"ה, 1925 – כ"ה בחשוון תשס"ט, 23 בנובמבר 2008) היה הרב הראשי של יהדות פנמה במשך 57 שנים. נולד בארץ ישראל למקובל הרב יעקב לוי שהיה דיין בבית דינו של הרב רפאל אנקווה במרוקו לאחר שעלה לארץ ישראל למד בישיבת המקובלים בית אל בעיר העתיקה בירושלים. מסופר שכאשר עלו הוריו לארץ ממרוקו התפללה אמו שתזכה ללדת את בנה בארץ ישראל, ואכן לאחר שירדו מהאונייה והגיעו לירושלים נולד שם. בצעירותו למד בישיבת פורת יוסף בעיר העתיקה בירושלים, והיה לחברותא של הרב עובדיה יוסף, שעמו המשיך להתכתב בנושאים הלכתיים במשך השנים.` },
+    { name:'שמרלר, אליהו שמואל', books:14, death:'כ"ה חשון תשע"ט', period:'אחרוני זמנינו',
+      bio:`רב ופוסק, ראש ישיבת צאנז, חבר נשיאות ועד הישיבות חבר נשיאות מפעל הש"ס. נולד בוינה לרבי יעקב ישראל, מצאצאי רבי אלימלך מליז'ענסק ורבי מאיר מפרמישלאן. בקיץ שנת תרצ"ג[1], כשהיה בן שנתיים וחצי, עלתה משפחתו לארץ ישראל, והתיישבו בשכונת בית ישראל בירושלים. כילד התפלל בבית הכנסת "אושפיצין" שנוסד על ידי חתנו של הדברי חיים מצאנז, וכך נחשף לחסידות. למד בחיי עולם, שם היה תלמידו של רבי דב בריש וידנפלד (הרב מטשעבין). בישיבה התקרב לבן דודו, רבי נפתלי צבי שמרלר. לאחר שנפטר אביו, בשנת תש"י, גדל אצל דודו, רבי מרדכי הרש שמרלר, שאף השיא אותו. לאחר נישואיו, החל ללמוד בכולל "תורת אמת", ובמקביל ערך כתבי קבלה של חסידות זידיטשוב, והוציא לאור את שו"ת דברי יציב של רבי יקותיאל יהודה הלברשטאם מצאנז (השפע חיים). בשנת תשי"ז, כשהקים רבי יקותיאל את ישיבת צאנז, שימש רבי אליהו בה כר"מ, ולאחר שהשפע חיים עזב את ראשות הישיבה באופן מעשי, הטיל זאת על רבי אליהו.` }
+  ]
+};
+/* ============ עזרים ============ */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+/* ============ רינדור (מבנה = הצומת 645:33751) ============ */
+$('#hebdate').textContent = LIVE.hebDate;
+$('#weekday').textContent = LIVE.weekday;
+$('#yz-title').textContent = LIVE.yzTitle;
+// תג מספר הספרים: אייקון icon/library + מספר, והסבר בריחוף (משותף לשורות היורצייטים ולכרטיסי "היום")
+const BOOK_ICON = '<svg class="pill-book" viewBox="4.67 4 14.67 16" aria-hidden="true"><path d="M9.44067 4.49133H7.56467C6.30567 4.49133 5.28467 5.51233 5.28467 6.77133V17.2283C5.28467 18.4873 6.30567 19.5083 7.56467 19.5083H9.44067C10.6997 19.5083 11.7207 18.4873 11.7207 17.2283V6.77133C11.7207 5.51233 10.6997 4.49133 9.44067 4.49133Z"/><path d="M13.4678 4.69543L13.0814 4.79896C12.33 5.00032 11.8838 5.77313 12.0851 6.52462L15.2425 18.308C15.4438 19.0594 16.2166 19.5056 16.9681 19.3043L17.3545 19.2007C18.106 18.9994 18.5522 18.2266 18.3508 17.4751L15.1935 5.69175C14.9921 4.94025 14.2193 4.49407 13.4678 4.69543Z"/><path d="M8.50244 4.86725V18.8117"/></svg>';   // icon/library, פיגמה 480:177
+const ARROW_ICON = '<span class="pill-open"><svg class="pill-arrow" viewBox="4 4 10 10" aria-hidden="true"><path d="M5 13L13 5M13 5V11M13 5H7"/></svg></span>';
+const booksTip = () => 'פתח ספרים ברשימת הספרים';
+
+// כרטיסי "היום": בצומת הפרשה משמאל והדף היומי מימין (ב-RTL: דף יומי ראשון ב-DOM)
+const todayCard = c => `<div class="today-card">
+    <div class="txt"><span class="label">${esc(c.label)}:</span><span class="value">${esc(c.value)}</span></div>
+    <span class="pill" data-tip="${esc(booksTip(c.books, c.what))}" aria-label="${esc(booksTip(c.books, c.what))}">${BOOK_ICON}<span class="num">${c.books.toLocaleString('en-US')}</span>${ARROW_ICON}</span>
+  </div>`;
+$('#today').innerHTML = todayCard(LIVE.daf) + todayCard(LIVE.parasha);
+// ענייני דיומא: מוצג רק כשיש נתונים באתר (היום אין)
+if (LIVE.diyoma.length) {
+  $('#diyoma-list').innerHTML = LIVE.diyoma.map(d => `<div class="yz-row"><button type="button" class="yz-head"><span class="yz-text"><span class="yz-name">${esc(d.title)}</span></span><span class="pill" data-tip="${esc(booksTip())}" aria-label="${esc(booksTip())}">${BOOK_ICON}<span class="num">${d.count.toLocaleString('en-US')}</span>${ARROW_ICON}</span></button></div>`).join('');
+  $('#diyoma').hidden = false;
+}
+// זמני היום
+$('#zm-grid').innerHTML = LIVE.zmanim.map(z =>
+  `<div class="zm-cell"><span class="l">${esc(z.l)}</span><span class="v">${esc(z.v)}</span></div>`).join('');
+
+// יורצייטים (בסדר שמגיע מהאתר)
+const list = $('#yz-list');
+LIVE.niftarim.forEach((it, i) => {
+  const id = 'yz-' + i;
+  const deathYear = (it.death.match(/חשון\s+(\S+)/) || [])[1] || '';
+  const ageInfo = it.death.replace(/^.*?חשון\s+\S+\s*/, '');   // 'גיל 66 (נולד: תר"ז)' (ריק אם אין)
+  const ageHtml = ageInfo ? `<span class="dot yz-age-dot"></span><span class="yz-age">${esc(ageInfo)}</span>` : '';
+  // תג "למקור" בתוך הפסקה האחרונה, מיד אחרי המילה האחרונה (לא בשורה נפרדת)
+  const parts = it.bio.split(/\n\n+/);
+  const CITE_HTML = '<span class="cite" tabindex="0" data-tip="פתח את המקור (אתר חיצוני)">למקור<span class="cite-open"><svg viewBox="4 4 10 10" aria-hidden="true"><path d="M13 13L5 5M5 5V11M5 5H11"/></svg></span></span>';
+// המילה האחרונה והתג "למקור" נשארים יחד: התג לא יכול לרדת לשורה לבד
+const paras = parts.map((t, i) => { const last = i === parts.length - 1; if (!last) return `<p>${esc(t)}</p>`; const k = t.search(/\S+$/); return `<p>${esc(t.slice(0, k))}<span class="nb">${esc(t.slice(k))}${CITE_HTML}</span></p>`; }).join('');
+  const row = document.createElement('div');
+  row.className = 'yz-row';
+  row.innerHTML = `
+    <button type="button" class="yz-head" aria-expanded="false" aria-controls="${id}-body">
+      <span class="yz-text"><span class="yz-name">${esc(it.name)}</span><span class="yz-sub"><span>${esc(deathYear)}</span><span class="dot"></span><span class="yz-period">${esc(it.period)}</span>${ageHtml}</span><span class="yz-peek" aria-hidden="true">${esc(parts[0])}</span></span>
+      <span class="pill" data-tip="${esc(booksTip(it.books))}" aria-label="${esc(booksTip(it.books))}">${BOOK_ICON}<span class="num">${it.books.toLocaleString('en-US')}</span>${ARROW_ICON}</span>
+    </button>
+    <div class="yz-body" id="${id}-body"><div class="yz-body-inner"><div class="yz-detail">
+      <div class="bio">${paras}</div>
+    </div></div></div>`;
+  list.appendChild(row);
+});
+/* ============ התנהגות ============ */
+function setOpen(row, open){ row.classList.toggle('open', open); $('.yz-head', row).setAttribute('aria-expanded', open); }
+list.addEventListener('click', e => {
+  const head = e.target.closest('.yz-head'); if (!head) return;
+  const row = head.parentElement, willOpen = !row.classList.contains('open');
+  $$('.yz-row.open', list).forEach(r => r !== row && setOpen(r, false));
+  setOpen(row, willOpen);
+});
+// הסבר בריחוף על תג מספר הספרים
+const tip = $('#tip');
+document.addEventListener('mouseover', e => {
+  const p = e.target.closest('[data-tip]'); if (!p) return;
+  tip.textContent = p.dataset.tip; tip.classList.add('show');
+  const r = p.getBoundingClientRect(), tw = tip.offsetWidth;
+  tip.style.top = (r.bottom + 6) + 'px';
+  tip.style.left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - tw - 8)) + 'px';
+});
+document.addEventListener('mouseout', e => { if (e.target.closest('[data-tip]')) tip.classList.remove('show'); });
+
+// זמני היום: החץ בכותרת מכווץ/פותח את הכרטיס
+const zm = $('#zm');
+function syncMore(){ const s = $('#scroll'); zm.classList.toggle('more', s.scrollHeight - s.scrollTop - s.clientHeight > zm.offsetHeight + 24); }
+function syncZm(){ document.documentElement.style.setProperty('--zm-h', zm.offsetHeight + 'px'); syncMore(); }
+let scrT; $('#scroll').addEventListener('scroll', () => { syncMore(); $('#scroll').classList.add('scrolling'); clearTimeout(scrT); scrT = setTimeout(() => $('#scroll').classList.remove('scrolling'), 900); }, {passive:true}); window.addEventListener('resize', syncMore);
+$('#zm-toggle').addEventListener('click', () => {
+  const c = zm.classList.toggle('collapsed'); $('#zm-toggle').setAttribute('aria-expanded', !c);
+  let n = 0; const t = setInterval(() => { syncZm(); if (++n > 12) clearInterval(t); }, 30);
+});
+// לחיצה על הכותרת (מחוץ לבורר העיר) מכווצת/פותחת, כמו קודם
+$('#zm-head').addEventListener('click', e => { if (e.target.closest('.zm-city-wrap, .zm-toggle')) return; $('#zm-toggle').click(); });
+
+// בורר עיר (dropdown שנפתח למעלה). רשימת הערים מהאתר החי. בפרוטוטייפ החלפת עיר משנה רק את התווית, והשעות נשארות של ירושלים.
+const CITIES = ['אלעד','אשדוד','בית שמש','ביתר עילית','בני ברק','ברוקלין','גבעת זאב','חיפה','טורנטו קנדה','ירושלים','לונדון','ליקוואוד','מאנסי','מודיעין עילית',"מנצ'סטר",'מקסיקו סיטי','ערד','פריז','פתח תקוה','קרית יואל ניו יורק','רחובות','רכסים','שיקגו'];
+const cityBtn = $('#zm-city'), cityMenu = $('#zm-menu'), cityLabel = $('#zm-city-label');
+cityMenu.innerHTML = CITIES.map(c => `<button type="button" class="zm-opt" role="option" aria-selected="${c === 'ירושלים'}"><span>${esc(c)}</span><svg class="chk" viewBox="0 0 10 8" aria-hidden="true"><path d="M1 4.2 3.8 7 9 1"/></svg></button>`).join('');
+function setCityMenu(open){
+  cityMenu.hidden = !open; cityBtn.setAttribute('aria-expanded', open);
+  if (open){ const s = cityMenu.querySelector('[aria-selected="true"]'); if (s) cityMenu.scrollTop = Math.max(0, s.offsetTop - cityMenu.clientHeight / 2 + s.offsetHeight / 2); }
+}
+cityBtn.addEventListener('click', () => setCityMenu(cityMenu.hidden));
+cityMenu.addEventListener('click', e => {
+  const o = e.target.closest('.zm-opt'); if (!o) return;
+  cityLabel.textContent = o.querySelector('span').textContent;
+  $$('.zm-opt', cityMenu).forEach(x => x.setAttribute('aria-selected', x === o));
+  setCityMenu(false);
+});
+document.addEventListener('click', e => { if (!e.target.closest('#zm-city-wrap')) setCityMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setCityMenu(false); });
+// הגדלה יחסית לרקע: במסך רחב (מעל 600) החלונית גדלה כמו הצילום; במסך צר היא ממלאת את הרוחב
+function setK(){
+  const W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
+  const k = 1;   // בלי הגדלה: החלונית תמיד 323px (ההגדלה ליחס הרקע בוטלה, הייתה ענקית)
+  document.documentElement.style.setProperty('--k', k);
+  syncZm();
+}
+window.addEventListener('resize', setK);
+window.addEventListener('load', setK);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(setK);
+setK();
+</script>
+</body>
+</html>
